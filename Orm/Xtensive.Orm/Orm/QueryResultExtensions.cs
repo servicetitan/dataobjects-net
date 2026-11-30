@@ -25,7 +25,7 @@ internal static class QueryResultExtensions
       throw new InvalidOperationException("Query is not scalar.");
     }
 
-    await using var enumerator = sequence.GetAsyncEnumerator().ConfigureAwaitFalse();
+    await using var enumerator = sequence.GetAsyncEnumerator();
     if (!await enumerator.MoveNextAsync().ConfigureAwaitFalse()) {
       return resultAccessMethod is ResultAccessMethod.First or ResultAccessMethod.Single
         ? throw new InvalidOperationException(Strings.ExSequenceContainsNoElements)

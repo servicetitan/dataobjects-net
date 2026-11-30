@@ -125,7 +125,7 @@ namespace Xtensive.Orm.Services
       }
       disposed = true;
       if (realCommand != null) {
-        return realCommand.ConfigureAwaitFalse().DisposeAsync();
+        return realCommand.DisposeAsync();
       }
       return default;
     }
