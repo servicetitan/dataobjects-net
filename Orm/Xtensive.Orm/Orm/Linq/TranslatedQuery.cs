@@ -86,7 +86,7 @@ namespace Xtensive.Orm.Linq
       Session session, ParameterContext parameterContext, CancellationToken token)
     {
       var sequenceResult = await ExecuteSequenceAsync<TResult>(session, parameterContext, token).ConfigureAwaitFalse();
-      return await sequenceResult.ToScalarAsync(ResultAccessMethod).ConfigureAwaitFalse();;
+      return await sequenceResult.ToScalarAsync(ResultAccessMethod).ConfigureAwaitFalse();
     }
 
     /// <summary>
