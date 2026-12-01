@@ -500,7 +500,7 @@ namespace Xtensive.Orm.Tests.Storage.Prefetch
             var count = 0;
             Assert.That(Session.Current, Is.SameAs(nestedSession));
             using (Session.Deactivate()) { // Prevents Session switching check error
-              Assert.That(Session.Current, Is.SameAs(null));
+              Assert.That(Session.Current, Is.Null);
               foreach (var orderDetail in order.Details) {
                 Assert.That(session, Is.SameAs(order.Details.Session));
                 Assert.That(orderDetail.Session, Is.SameAs(session));

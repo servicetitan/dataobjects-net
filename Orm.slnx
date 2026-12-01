@@ -55,7 +55,6 @@
     <Project Path="Orm/Xtensive.Orm.Manual/Xtensive.Orm.Manual.csproj" />
     <Project Path="Orm/Xtensive.Orm.Tests.Core/Xtensive.Orm.Tests.Core.csproj" />
     <Project Path="Orm/Xtensive.Orm.Tests.Framework/Xtensive.Orm.Tests.Framework.csproj" />
-    <Project Path="Orm/Xtensive.Orm.Tests.FSharp/Xtensive.Orm.Tests.FSharp.fsproj" />
     <Project Path="Orm/Xtensive.Orm.Tests.Sql/Xtensive.Orm.Tests.Sql.csproj" />
     <Project Path="Orm/Xtensive.Orm.Tests/Xtensive.Orm.Tests.csproj" />
   </Folder>

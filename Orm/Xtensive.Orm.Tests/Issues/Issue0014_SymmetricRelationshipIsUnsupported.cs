@@ -98,17 +98,17 @@ namespace Xtensive.Orm.Tests.Issues
         first.BestFriend = third;
         Assert.That(third, Is.SameAs(first.BestFriend));
         Assert.That(third.BestFriend, Is.SameAs(first));
-        Assert.That(second.BestFriend, Is.SameAs(null));
+        Assert.That(second.BestFriend, Is.Null);
 
         first.BestFriend = null;
-        Assert.That(first.BestFriend, Is.SameAs(null));
-        Assert.That(third.BestFriend, Is.SameAs(null));
+        Assert.That(first.BestFriend, Is.Null);
+        Assert.That(third.BestFriend, Is.Null);
 
         first.BestFriend = first;
         Assert.That(first, Is.SameAs(first.BestFriend));
 
         first.BestFriend = null;
-        Assert.That(first.BestFriend, Is.SameAs(null));
+        Assert.That(first.BestFriend, Is.Null);
 
         t.Complete();
       }

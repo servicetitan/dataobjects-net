@@ -83,13 +83,13 @@ namespace Xtensive.Orm.Tests.Upgrade
 
     [Mute]
     [Test]
-    public void AsyncTest02()
+    public async Task AsyncTest02()
     {
       var configuration = BuildConfiguration(DomainUpgradeMode.Recreate, false);
       Domain.Build(configuration).Dispose();
 
       configuration = BuildConfiguration(DomainUpgradeMode.Validate, true);
-      var exception = Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
+      var exception = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
       Assert.That(exception.ComparisonResult.SchemaComparisonStatus, Is.EqualTo(SchemaComparisonStatus.TargetIsSuperset));
       Assert.That(exception.ComparisonResult.Difference.HasChanges, Is.True);
     }
@@ -109,13 +109,13 @@ namespace Xtensive.Orm.Tests.Upgrade
 
     [Mute]
     [Test]
-    public void AsyncTest03()
+    public async Task AsyncTest03()
     {
       var configuration = BuildConfiguration(DomainUpgradeMode.Recreate, true);
       Domain.Build(configuration).Dispose();
 
       configuration = BuildConfiguration(DomainUpgradeMode.Validate, false);
-      var exception = Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
+      var exception = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
       Assert.That(exception.ComparisonResult.SchemaComparisonStatus, Is.EqualTo(SchemaComparisonStatus.TargetIsSuperset));
       Assert.That(exception.ComparisonResult.Difference.HasChanges, Is.True);
     }
@@ -288,13 +288,13 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void AsyncTest09()
+    public async Task AsyncTest09()
     {
       var configuration = BuildConfiguration(DomainUpgradeMode.Recreate, true);
       Domain.Build(configuration).Dispose();
 
       configuration = BuildConfiguration(DomainUpgradeMode.Validate, false);
-      var exception = Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
+      var exception = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
       Assert.That(exception.ComparisonResult.SchemaComparisonStatus, Is.EqualTo(SchemaComparisonStatus.TargetIsSuperset));
       Assert.That(exception.ComparisonResult.Difference.HasChanges, Is.True);
     }
@@ -312,13 +312,13 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void AsyncTest10()
+    public async Task AsyncTest10()
     {
       var configuration = BuildConfiguration(DomainUpgradeMode.Recreate, false);
       Domain.Build(configuration).Dispose();
 
       configuration = BuildConfiguration(DomainUpgradeMode.Validate, true);
-      var exception = Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
+      var exception = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
       Assert.That(exception.ComparisonResult.SchemaComparisonStatus, Is.EqualTo(SchemaComparisonStatus.TargetIsSuperset));
       Assert.That(exception.ComparisonResult.Difference.HasChanges, Is.True);
     }

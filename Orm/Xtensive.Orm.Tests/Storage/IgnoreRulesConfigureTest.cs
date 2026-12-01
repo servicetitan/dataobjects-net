@@ -29,7 +29,7 @@ namespace Xtensive.Orm.Tests.Storage
       const string SomeColumn = "SomeColumn";
       const string SomeIndex = "SomeIndex";
 
-      var invalidCases = new TestDelegate[] {
+      var invalidCases = new Action[] {
         () => new IgnoreRule(SomeDB, SomeSchema, SomeTable, SomeColumn, SomeIndex),
         () => new IgnoreRule("", SomeSchema, SomeTable, SomeColumn, SomeIndex),
         () => new IgnoreRule(SomeDB, "", SomeTable, SomeColumn, SomeIndex),
@@ -57,7 +57,7 @@ namespace Xtensive.Orm.Tests.Storage
       const string SomeColumn = "SomeColumn";
       const string SomeIndex = "SomeIndex";
 
-      var validCases = new TestDelegate[] {
+      var validCases = new Action[] {
         () => new IgnoreRule(SomeDB, SomeSchema, SomeTable, null, SomeIndex),
         () => new IgnoreRule(SomeDB, SomeSchema, SomeTable, SomeColumn, null),
 
