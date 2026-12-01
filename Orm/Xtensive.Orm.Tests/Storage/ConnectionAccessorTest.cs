@@ -156,14 +156,14 @@ namespace Xtensive.Orm.Tests.Storage
     }
 
     [Test]
-    public void NoDefaultConstructorAsyncTest()
+    public async Task NoDefaultConstructorAsyncTest()
     {
       var domainConfig = DomainConfigurationFactory.Create();
       domainConfig.UpgradeMode = DomainUpgradeMode.Recreate;
       domainConfig.Types.Register(typeof(DummyEntity));
       domainConfig.Types.Register(typeof(NoDefaultConstructorAccessor));
 
-      _ = Assert.ThrowsAsync<NotSupportedException>(async () => (await Domain.BuildAsync(domainConfig)).Dispose());
+      _ = await Assert.ThrowsAsync<NotSupportedException>(async () => (await Domain.BuildAsync(domainConfig)).Dispose());
     }
 
     [Test]

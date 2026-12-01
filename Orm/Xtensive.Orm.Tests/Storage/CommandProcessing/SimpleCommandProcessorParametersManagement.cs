@@ -170,7 +170,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
         var result = (DelayedQuery<ALotOfFieldsEntityValid>) session.Query.CreateDelayedQuery(q =>
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, idsOutOfRange)));
 
-        _ = Assert.ThrowsAsync<ParametersLimitExceededException>(async () => await result.ExecuteAsync());
+        _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(async () => await result.ExecuteAsync());
         Assert.That(result.Task.Result.Count, Is.EqualTo(0));
       }
     }
@@ -206,7 +206,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
         var result = (DelayedQuery<ALotOfFieldsEntityValid>) session.Query.CreateDelayedQuery(q =>
            q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, idsOutOfRange)));
 
-        _ = Assert.ThrowsAsync<ParametersLimitExceededException>(async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
+        _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
         Assert.That(result.Task.Result.Count, Is.EqualTo(0));
       }
     }
@@ -248,7 +248,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
         _ = session.Query.CreateDelayedQuery(q =>
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, idsOutOfRange)));
 
-        _ = Assert.ThrowsAsync<ParametersLimitExceededException>(async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
+        _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
         Assert.That(result.Any(), Is.True);
       }
     }
@@ -290,7 +290,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
         _ = session.Query.CreateDelayedQuery(q =>
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, fittedIds)));
 
-        _ = Assert.ThrowsAsync<ParametersLimitExceededException>(async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
+        _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
         Assert.That(result.Any(), Is.False);
       }
     }
@@ -335,7 +335,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
         var result2 = session.Query.CreateDelayedQuery(q =>
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, fittedIds)));
 
-        _ = Assert.ThrowsAsync<ParametersLimitExceededException>(
+        _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(
           async () => (await session.Query.All<ALotOfFieldsEntityValid>()
             .Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, idsOutOfRange)).ExecuteAsync()).Run());
         Assert.That(result1.Any(), Is.True);

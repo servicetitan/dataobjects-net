@@ -109,7 +109,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
       }
     }
 
@@ -145,7 +145,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).Select(stat => stat.IntFactor).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.IntFactor));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.IntFactor));
       }
     }
 
@@ -267,7 +267,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
       }
     }
 
@@ -303,7 +303,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).Select(stat => stat.LongFactor).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.LongFactor));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.LongFactor));
       }
     }
 
@@ -416,7 +416,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
       }
     }
 
@@ -443,7 +443,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).Select(stat => stat.DoubleFactor).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.DoubleFactor));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.DoubleFactor));
       }
     }
 
@@ -556,7 +556,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
       }
     }
 
@@ -583,7 +583,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).Select(stat => stat.FloatFactor).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.FloatFactor));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.FloatFactor));
       }
     }
 
@@ -696,7 +696,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync());
       }
     }
 
@@ -723,7 +723,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
 
         var emptyFactors = (await emptyQuery.ExecuteAsync()).Select(stat => stat.DecimalFactor).ToList();
         Assert.That(emptyFactors.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.DecimalFactor));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => emptyQuery.AverageAsync(stat => stat.DecimalFactor));
       }
     }
 
@@ -888,7 +888,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>().Take(0);
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.FirstAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.FirstAsync());
       }
     }
 
@@ -909,7 +909,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>();
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.FirstAsync(teacher => teacher.Id < 0));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.FirstAsync(teacher => teacher.Id < 0));
       }
     }
 
@@ -980,7 +980,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>().Take(0);
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.LastAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.LastAsync());
       }
     }
 
@@ -1004,7 +1004,7 @@ namespace Xtensive.Orm.Tests.Storage.AsyncQueries
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>();
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.LastAsync(teacher => teacher.Id < 0));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.LastAsync(teacher => teacher.Id < 0));
       }
     }
 
@@ -1151,7 +1151,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
           .Select(stat => stat.IntFactor);
         var elements = query.ToList();
         Assert.That(elements.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.MaxAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.MaxAsync());
       }
     }
 
@@ -1219,7 +1219,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
         var elements = query.ToList();
         Assert.That(elements.Count, Is.EqualTo(0));
         _ = Assert.Throws<InvalidOperationException>(() => _ = elements.Max(stat => stat.IntFactor));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.MaxAsync(stat => stat.IntFactor));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.MaxAsync(stat => stat.IntFactor));
       }
     }
 
@@ -1288,7 +1288,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
           .Select(stat => stat.IntFactor);
         var elements = query.ToList();
         Assert.That(elements.Count, Is.EqualTo(0));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.MinAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.MinAsync());
       }
     }
 
@@ -1356,7 +1356,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
         var elements = query.ToList();
         Assert.That(elements.Count, Is.EqualTo(0));
         _ = Assert.Throws<InvalidOperationException>(() => _ = elements.Min(stat => stat.IntFactor));
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.MinAsync(stat => stat.IntFactor));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.MinAsync(stat => stat.IntFactor));
       }
     }
 
@@ -1392,7 +1392,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>().Take(0);
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleAsync());
       }
     }
 
@@ -1402,7 +1402,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>();
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleAsync());
       }
     }
 
@@ -1423,7 +1423,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>();
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleAsync(teacher => teacher.Id < 0));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleAsync(teacher => teacher.Id < 0));
       }
     }
 
@@ -1433,7 +1433,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>();
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleAsync(teacher => teacher.Gender==Gender.Male));
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleAsync(teacher => teacher.Gender==Gender.Male));
       }
     }
 
@@ -1466,7 +1466,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>();
-        _ = Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleOrDefaultAsync());
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => query.SingleOrDefaultAsync());
       }
     }
 
@@ -1497,7 +1497,7 @@ await query.LastOrDefaultAsync(teacher => teacher.Gender==Gender.Female), Is.Equ
       await using var session = await OpenSessionAsync(Domain, isClientProfile);
       await using (OpenTransactionAsync(session, isClientProfile)) {
         var query = session.Query.All<Teacher>();
-        _ = Assert.ThrowsAsync<InvalidOperationException>(
+        _ = await Assert.ThrowsAsync<InvalidOperationException>(
           () => query.SingleOrDefaultAsync(teacher => teacher.Gender==Gender.Male));
       }
     }

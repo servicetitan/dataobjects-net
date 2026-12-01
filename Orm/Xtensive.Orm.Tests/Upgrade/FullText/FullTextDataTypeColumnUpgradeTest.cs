@@ -471,12 +471,12 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void ValidateModeNoFTIndexAsyncTest()
+    public async Task ValidateModeNoFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate, typeof(noFTModel.Document)).Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () => domain = await BuildDomainAsync(DomainUpgradeMode.Validate, typeof(noFTModel.Document)));
+      await Assert.DoesNotThrowAsync(async () => domain = await BuildDomainAsync(DomainUpgradeMode.Validate, typeof(noFTModel.Document)));
 
       using (domain) {
         Assert.That(domain.Model.FullTextIndexes.Count(), Is.EqualTo(0));
@@ -513,12 +513,12 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void ValidateModeSimpleFTIndexAsyncTest()
+    public async Task ValidateModeSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate, typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector)).Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Validate,
           typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector)));
 
@@ -564,14 +564,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void ValidateModeComplexFTIndexAsyncTest()
+    public async Task ValidateModeComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Validate,
           typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector)));
 
@@ -623,14 +623,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void ValidateModeSimplePlusComplexFTIndexAsyncTest()
+    public async Task ValidateModeSimplePlusComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(twoFTIndexesModel1.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Validate,
           typeof(noFTModel.Document), typeof(twoFTIndexesModel1.DefinitionCorrector)));
 
@@ -688,14 +688,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void ValidateModeComplexPlusSimpleFTIndexAsyncTest()
+    public async Task ValidateModeComplexPlusSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(twoFTIndexesModel2.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Validate,
           typeof(noFTModel.Document), typeof(twoFTIndexesModel2.DefinitionCorrector)));
 
@@ -732,13 +732,13 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void ValidateModeRemoveSimpleFTIndexAsyncTest()
+    public async Task ValidateModeRemoveSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector))
         .Dispose();
 
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         (await BuildDomainAsync(DomainUpgradeMode.Validate, typeof(noFTModel.Document))).Dispose());
     }
 
@@ -754,13 +754,13 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void ValidateModeRemoveComplexFTIndexAsyncTest()
+    public async Task ValidateModeRemoveComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         (await BuildDomainAsync(DomainUpgradeMode.Validate, typeof(noFTModel.Document))).Dispose());
     }
 
@@ -781,12 +781,12 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeNoFTIndexAsyncTest()
+    public async Task PerformModeNoFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate, typeof(noFTModel.Document)).Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform, typeof(noFTModel.Document)));
 
       using (domain) {
@@ -822,12 +822,12 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeAddSimpleFTIndexAsyncTest()
+    public async Task PerformModeAddSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate, typeof(noFTModel.Document)).Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform,
           typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector)));
 
@@ -871,12 +871,12 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeAddComplexFTIndexAsyncTest()
+    public async Task PerformModeAddComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate, typeof(noFTModel.Document)).Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform,
           typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector)));
 
@@ -915,14 +915,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeDropSimpleFTIndexAsyncTest()
+    public async Task PerformModeDropSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform, typeof(noFTModel.Document)));
 
       using (domain) {
@@ -960,14 +960,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeSimpleFTIndexAsyncTest()
+    public async Task PerformModeSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform,
           typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector)));
 
@@ -1013,14 +1013,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeRebuildSimpleFTIndexByComplexOneAsyncTest()
+    public async Task PerformModeRebuildSimpleFTIndexByComplexOneAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async() =>
+      await Assert.DoesNotThrowAsync(async() =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform,
           typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector)));
 
@@ -1058,14 +1058,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeDropComplexFTIndexAsyncTest()
+    public async Task PerformModeDropComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform, typeof(noFTModel.Document)));
 
       using (domain) {
@@ -1103,14 +1103,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeRebuildComplexFTIndexAsyncTest()
+    public async Task PerformModeRebuildComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform,
           typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector)));
 
@@ -1156,14 +1156,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeComplexFTIndexAsyncTest()
+    public async Task PerformModeComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform,
           typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector)));
 
@@ -1210,14 +1210,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformModeChangedTypeColumnOfFTIndexAsyncTest()
+    public async Task PerformModeChangedTypeColumnOfFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.Perform,
           typeof(noFTModel.Document), typeof(newTypeColumnModel.DefinitionCorrector)));
 
@@ -1254,12 +1254,12 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeNoFTIndexAsyncTest()
+    public async Task PerformSafelyModeNoFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate, typeof(noFTModel.Document)).Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely, typeof(noFTModel.Document)));
 
       using (domain) {
@@ -1295,12 +1295,12 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeAddSimpleFTIndexAsyncTest()
+    public async Task PerformSafelyModeAddSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate, typeof(noFTModel.Document)).Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely,
           typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector)));
 
@@ -1344,12 +1344,12 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeAddComplexFTIndexAsyncTest()
+    public async Task PerformSafelyModeAddComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate, typeof(noFTModel.Document)).Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely,
           typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector)));
 
@@ -1388,14 +1388,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeDropSimpleFTIndexAsyncTest()
+    public async Task PerformSafelyModeDropSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely, typeof(noFTModel.Document)));
 
       using (domain) {
@@ -1433,14 +1433,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeSimpleFTIndexAsyncTest()
+    public async Task PerformSafelyModeSimpleFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(noFTModel.Document))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely,
           typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector)));
 
@@ -1486,14 +1486,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeRebuildSimpleFTIndexByComplexOneAsyncTest()
+    public async Task PerformSafelyModeRebuildSimpleFTIndexByComplexOneAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely,
           typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector)));
 
@@ -1532,14 +1532,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeDropComplexFTIndexAsyncTest()
+    public async Task PerformSafelyModeDropComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely, typeof(noFTModel.Document)));
 
       using (domain) {
@@ -1577,14 +1577,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeRebuildComplexFTIndexAsyncTest()
+    public async Task PerformSafelyModeRebuildComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely,
           typeof(noFTModel.Document), typeof(simpleFTModel.DefinitionCorrector)));
 
@@ -1630,14 +1630,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeComplexFTIndexAsyncTest()
+    public async Task PerformSafelyModeComplexFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely,
           typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector)));
 
@@ -1684,14 +1684,14 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PerformSafelyModeChangedTypeColumnOfFTIndexAsyncTest()
+    public async Task PerformSafelyModeChangedTypeColumnOfFTIndexAsyncTest()
     {
       BuildDomain(DomainUpgradeMode.Recreate,
         typeof(noFTModel.Document), typeof(complexFTModel.DefinitionCorrector))
         .Dispose();
 
       Domain domain = null;
-      Assert.DoesNotThrowAsync(async () =>
+      await Assert.DoesNotThrowAsync(async () =>
         domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely,
           typeof(noFTModel.Document), typeof(newTypeColumnModel.DefinitionCorrector)));
 

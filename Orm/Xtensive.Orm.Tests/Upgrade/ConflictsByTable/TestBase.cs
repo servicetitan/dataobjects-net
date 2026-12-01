@@ -58,7 +58,7 @@ namespace Xtensive.Orm.Tests.Upgrade.ConflictsByTable
     [TestCase(InheritanceSchema.SingleTable, false)]
     [TestCase(InheritanceSchema.ClassTable, false)]
     [TestCase(InheritanceSchema.ConcreteTable, false)]
-    public void PerformSafelyWithHintsTest(InheritanceSchema inheritanceSchema, bool asyncBuild)
+    public async Task PerformSafelyWithHintsTest(InheritanceSchema inheritanceSchema, bool asyncBuild)
     {
       var initDomainTypes = GetTypes(inheritanceSchema, false);
       BuildAndPopulateDomain(initDomainTypes, DomainUpgradeMode.Recreate);
@@ -67,7 +67,7 @@ namespace Xtensive.Orm.Tests.Upgrade.ConflictsByTable
       Domain domain = null;
       try {
         if (asyncBuild) {
-          Assert.DoesNotThrowAsync(async () => domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely, upgradeDomainTypes));
+          await Assert.DoesNotThrowAsync(async () => domain = await BuildDomainAsync(DomainUpgradeMode.PerformSafely, upgradeDomainTypes));
         }
         else {
           Assert.DoesNotThrow(() => domain = BuildDomain(DomainUpgradeMode.PerformSafely, upgradeDomainTypes));
@@ -90,7 +90,7 @@ namespace Xtensive.Orm.Tests.Upgrade.ConflictsByTable
     [TestCase(InheritanceSchema.SingleTable, false)]
     [TestCase(InheritanceSchema.ClassTable, false)]
     [TestCase(InheritanceSchema.ConcreteTable, false)]
-    public void PerformTest(InheritanceSchema inheritanceSchema, bool asyncBuild)
+    public async Task PerformTest(InheritanceSchema inheritanceSchema, bool asyncBuild)
     {
       var initDomainTypes = GetTypes(inheritanceSchema, false);
       BuildAndPopulateDomain(initDomainTypes, DomainUpgradeMode.Recreate);
@@ -100,7 +100,7 @@ namespace Xtensive.Orm.Tests.Upgrade.ConflictsByTable
       Domain domain = null;
       try {
         if (asyncBuild) {
-          Assert.DoesNotThrowAsync(async () => domain = await BuildDomainAsync(DomainUpgradeMode.Perform, upgradeDomainTypes));
+          await Assert.DoesNotThrowAsync(async () => domain = await BuildDomainAsync(DomainUpgradeMode.Perform, upgradeDomainTypes));
         }
         else {
           Assert.DoesNotThrow(() => domain = BuildDomain(DomainUpgradeMode.Perform, upgradeDomainTypes));
@@ -123,7 +123,7 @@ namespace Xtensive.Orm.Tests.Upgrade.ConflictsByTable
     [TestCase(InheritanceSchema.SingleTable, false)]
     [TestCase(InheritanceSchema.ClassTable, false)]
     [TestCase(InheritanceSchema.ConcreteTable, false)]
-    public void PerformWithHintsTest(InheritanceSchema inheritanceSchema, bool asyncBuild)
+    public async Task PerformWithHintsTest(InheritanceSchema inheritanceSchema, bool asyncBuild)
     {
       var initDomainTypes = GetTypes(inheritanceSchema, false);
       BuildAndPopulateDomain(initDomainTypes, DomainUpgradeMode.Recreate);
@@ -133,7 +133,7 @@ namespace Xtensive.Orm.Tests.Upgrade.ConflictsByTable
       Domain domain = null;
       try {
         if (asyncBuild) {
-          Assert.DoesNotThrowAsync(async () => domain = await BuildDomainAsync(DomainUpgradeMode.Perform, upgradeDomainTypes));
+          await Assert.DoesNotThrowAsync(async () => domain = await BuildDomainAsync(DomainUpgradeMode.Perform, upgradeDomainTypes));
         }
         else {
           Assert.DoesNotThrow(() => domain = BuildDomain(DomainUpgradeMode.Perform, upgradeDomainTypes));

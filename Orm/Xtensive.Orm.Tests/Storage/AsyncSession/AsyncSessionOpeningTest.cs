@@ -121,46 +121,46 @@ namespace Xtensive.Orm.Tests.Storage.AsyncSession
     }
 
     [Test]
-    public void Test08()
+    public async Task Test08()
     {
       var ctSource = new CancellationTokenSource();
       ctSource.Cancel();
 
       Session session = null;
-      Assert.ThrowsAsync<OperationCanceledException>(async () => session = await Domain.OpenSessionAsync(SessionType.Default, ctSource.Token));
+      await Assert.ThrowsAsync<OperationCanceledException>(async () => session = await Domain.OpenSessionAsync(SessionType.Default, ctSource.Token));
       Assert.That(session, Is.Null);
     }
 
     [Test]
-    public void Test09()
+    public async Task Test09()
     {
       var ctSource = new CancellationTokenSource();
       ctSource.Cancel();
 
       Session session = null;
-      Assert.ThrowsAsync<OperationCanceledException>(async () => session = await Domain.OpenSessionAsync(SessionType.KeyGenerator, ctSource.Token));
+      await Assert.ThrowsAsync<OperationCanceledException>(async () => session = await Domain.OpenSessionAsync(SessionType.KeyGenerator, ctSource.Token));
       Assert.That(session, Is.Null);
     }
 
     [Test]
-    public void Test10()
+    public async Task Test10()
     {
       var ctSource = new CancellationTokenSource();
       ctSource.Cancel();
 
       Session session = null;
-      Assert.ThrowsAsync<OperationCanceledException>(async () => session = await Domain.OpenSessionAsync(SessionType.System, ctSource.Token));
+      await Assert.ThrowsAsync<OperationCanceledException>(async () => session = await Domain.OpenSessionAsync(SessionType.System, ctSource.Token));
       Assert.That(session, Is.Null);
     }
 
     [Test]
-    public void Test11()
+    public async Task Test11()
     {
       var ctSource = new CancellationTokenSource();
       ctSource.Cancel();
 
       Session session = null;
-      Assert.ThrowsAsync<OperationCanceledException>(async () => session = await Domain.OpenSessionAsync(SessionType.Service, ctSource.Token));
+      await Assert.ThrowsAsync<OperationCanceledException>(async () => session = await Domain.OpenSessionAsync(SessionType.Service, ctSource.Token));
       Assert.That(session, Is.Null);
     }
 
@@ -195,14 +195,14 @@ namespace Xtensive.Orm.Tests.Storage.AsyncSession
 
     [Mute]
     [Test]
-    public void Test15()
+    public async Task Test15()
     {
       var ctSource = new CancellationTokenSource();
       ctSource.Cancel();
       var sessionConfiguration = new SessionConfiguration(SessionOptions.Default);
 
       Session session = null;
-      Assert.ThrowsAsync<TaskCanceledException>(async () => session = await Domain.OpenSessionAsync(sessionConfiguration, ctSource.Token));
+      await Assert.ThrowsAsync<TaskCanceledException>(async () => session = await Domain.OpenSessionAsync(sessionConfiguration, ctSource.Token));
       Assert.That(session, Is.Null);
     }
 
