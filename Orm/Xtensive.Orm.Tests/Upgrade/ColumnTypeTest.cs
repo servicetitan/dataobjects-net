@@ -66,9 +66,9 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void ValidateModeAsyncTest()
+    public async Task ValidateModeAsyncTest()
     {
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
         await ChangeFieldTypeAsyncTest("FInt", typeof(string), "1", Mode.Validate, null, null, null));
     }
 
@@ -121,7 +121,7 @@ namespace Xtensive.Orm.Tests.Upgrade
         await ChangeFieldTypeAsyncTest("FInt2", typeof(string), "12345", Mode.PerformSafely, 3, null, null);
       }
       else {
-        _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+        _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
           await ChangeFieldTypeAsyncTest("FInt2", typeof(string), null, Mode.PerformSafely, 3, null, null));
       }
     }
@@ -142,9 +142,9 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void StringToInt32SafelyAsyncTest()
+    public async Task StringToInt32SafelyAsyncTest()
     {
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
         await ChangeFieldTypeAsyncTest("FString1", typeof(int), 0, Mode.PerformSafely, null, null, null));
     }
 
@@ -197,7 +197,7 @@ namespace Xtensive.Orm.Tests.Upgrade
         await ChangeFieldTypeAsyncTest("FString5", typeof(string), "12345", Mode.PerformSafely, 3, null, null);
       }
       else {
-        _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+        _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
           await ChangeFieldTypeAsyncTest("FString5", typeof(string), string.Empty, Mode.PerformSafely, 3, null, null));
       }
     }
@@ -251,7 +251,7 @@ namespace Xtensive.Orm.Tests.Upgrade
         await ChangeFieldTypeAsyncTest("FBool", typeof(string), "1", Mode.PerformSafely, 100, null, null);
       }
       else {
-        _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+        _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
           await ChangeFieldTypeAsyncTest("FBool", typeof(string), string.Empty, Mode.PerformSafely, 100, null, null));
       }
     }
@@ -288,9 +288,9 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void Int64ToInt32SafelyAsyncTest()
+    public async Task Int64ToInt32SafelyAsyncTest()
     {
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
         await ChangeFieldTypeAsyncTest("FLong", typeof(int), 12345, Mode.PerformSafely, null, null, null));
     }
 
@@ -342,7 +342,7 @@ namespace Xtensive.Orm.Tests.Upgrade
         await ChangeFieldTypeAsyncTest("FDecimal", typeof(decimal), new decimal(1.2), Mode.PerformSafely, null, 2, 0);
       }
       else {
-        _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+        _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
           await ChangeFieldTypeAsyncTest("FDecimal", typeof(decimal), new decimal(1.2), Mode.PerformSafely, null, 2, 0));
       }
     }
@@ -379,9 +379,9 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void NullableDecimalToDecimalSafelyAsyncTest()
+    public async Task NullableDecimalToDecimalSafelyAsyncTest()
     {
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
         await ChangeFieldTypeAsyncTest("FNullableDecimal", typeof(decimal), new decimal(123), Mode.PerformSafely, null, null, null));
     }
 
@@ -424,10 +424,10 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void NullableStringToStringSafelyAsyncTest()
+    public async Task NullableStringToStringSafelyAsyncTest()
     {
       Require.AllFeaturesNotSupported(ProviderFeatures.TreatEmptyStringAsNull);
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () => await
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () => await
         ChangeFieldTypeAsyncTest("FString1", typeof(string), "a", Mode.PerformSafely, 1, null, null, false));
     }
 
@@ -757,4 +757,3 @@ namespace Xtensive.Orm.Tests.Upgrade
     public override bool IsTypeAvailable(Type type, UpgradeStage upgradeStage) => true;
   }
 }
-

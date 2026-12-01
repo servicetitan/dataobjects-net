@@ -116,7 +116,7 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void MultipleEnabledUserImplementationsAsyncTest()
+    public async Task MultipleEnabledUserImplementationsAsyncTest()
     {
       var resolvers = new[] {
         typeof(DisabledCustomBuilder1),
@@ -125,7 +125,7 @@ namespace Xtensive.Orm.Tests.Upgrade
         typeof(EnabledCustomBuilder2),
       };
 
-      _ = Assert.ThrowsAsync<DomainBuilderException>(async () => await RunTestAsync(resolvers, null));
+      _ = await Assert.ThrowsAsync<DomainBuilderException>(async () => await RunTestAsync(resolvers, null));
     }
 
     private void RunTest(Type[] resolvers, Type expectedResolverType)

@@ -87,7 +87,7 @@ namespace Xtensive.Orm.Tests.Upgrade
       await TestWithoutChangesAsync(DomainUpgradeMode.Perform);
 
     [Test]
-    public void ValidateWithChangesTest() =>
+    public async Task ValidateWithChangesTest() =>
       TestWithChanges(DomainUpgradeMode.Validate, true);
 
     [Test]
@@ -95,7 +95,7 @@ namespace Xtensive.Orm.Tests.Upgrade
       await TestWithChangesAsync(DomainUpgradeMode.Validate, true);
 
     [Test]
-    public void PerformSafelyWithChangesTest() =>
+    public async Task PerformSafelyWithChangesTest() =>
       TestWithChanges(DomainUpgradeMode.PerformSafely, false);
 
     [Test]
@@ -103,7 +103,7 @@ namespace Xtensive.Orm.Tests.Upgrade
       await TestWithChangesAsync(DomainUpgradeMode.PerformSafely, false);
 
     [Test]
-    public void PerformWithChangesTest() =>
+    public async Task PerformWithChangesTest() =>
       TestWithChanges(DomainUpgradeMode.Perform, false);
 
     [Test]
@@ -148,7 +148,7 @@ namespace Xtensive.Orm.Tests.Upgrade
       }
     }
 
-    private void TestWithChanges(DomainUpgradeMode secondBuildUpgradeMode, bool isExceptionExpected)
+    private async Task TestWithChanges(DomainUpgradeMode secondBuildUpgradeMode, bool isExceptionExpected)
     {
       var configuration = BuildConfiguration(DomainUpgradeMode.Recreate, typeof (FirstModel.TestEntity));
 
@@ -161,7 +161,7 @@ namespace Xtensive.Orm.Tests.Upgrade
 
       configuration = BuildConfiguration(secondBuildUpgradeMode, typeof(SecondModel.TestEntity));
       if (isExceptionExpected) {
-        _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () => await Domain.BuildAsync(configuration));
+        _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () => await Domain.BuildAsync(configuration));
       }
       else {
         using (var domain = Domain.Build(configuration))
@@ -186,7 +186,7 @@ namespace Xtensive.Orm.Tests.Upgrade
 
       configuration = BuildConfiguration(secondBuildUpgradeMode, typeof(SecondModel.TestEntity));
       if (isExceptionExpected) {
-        _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () => await Domain.BuildAsync(configuration));
+        _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () => await Domain.BuildAsync(configuration));
       }
       else {
         using (var domain = await Domain.BuildAsync(configuration))

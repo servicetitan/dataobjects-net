@@ -106,14 +106,14 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void UpgradeWhenAutoResolveIsDisabledAsyncTest()
+    public async Task UpgradeWhenAutoResolveIsDisabledAsyncTest()
     {
       var secondModelConfiguration = DomainConfigurationFactory.Create();
       secondModelConfiguration.Types.Register(typeof(model3.Foo));
       secondModelConfiguration.Types.Register(typeof(model3.Upgrader));
       secondModelConfiguration.UpgradeMode = DomainUpgradeMode.PerformSafely;
 
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await BuildDomainAsync(secondModelConfiguration)).Dispose());
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () => (await BuildDomainAsync(secondModelConfiguration)).Dispose());
     }
 
     private Domain BuildDomain(DomainConfiguration configuration) => Domain.Build(configuration);

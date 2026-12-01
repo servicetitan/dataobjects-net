@@ -1957,9 +1957,9 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void PrimaryIndexContainsTwoColumnsAsyncTest()
+    public async Task PrimaryIndexContainsTwoColumnsAsyncTest()
     {
-      _ = Assert.ThrowsAsync<StorageException>(async () =>
+      _ = await Assert.ThrowsAsync<StorageException>(async () =>
         (await BuildDomainAsync(DomainUpgradeMode.Recreate, typeof(wrongModel1.Document))).Dispose());
     }
 
@@ -1971,9 +1971,9 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void WrongTypeOfFullTextColumnAsyncTest()
+    public async Task WrongTypeOfFullTextColumnAsyncTest()
     {
-      _ = Assert.ThrowsAsync<StorageException>(async () =>
+      _ = await Assert.ThrowsAsync<StorageException>(async () =>
         (await BuildDomainAsync(DomainUpgradeMode.Recreate, typeof(wrongModel2.Document))).Dispose());
     }
 
@@ -1985,9 +1985,9 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void WrongTypeOfTypeColumnAsyncTest()
+    public async Task WrongTypeOfTypeColumnAsyncTest()
     {
-      _ = Assert.ThrowsAsync<StorageException>(async () =>
+      _ = await Assert.ThrowsAsync<StorageException>(async () =>
         (await BuildDomainAsync(DomainUpgradeMode.Recreate, typeof(wrongModel3.Document))).Dispose());
     }
 
@@ -1999,9 +1999,9 @@ namespace Xtensive.Orm.Tests.Upgrade.FullTextDataTypeColumnUpgrageTest
     }
 
     [Test]
-    public void TypeColumnIsNotExistsInEntityAsyncTest()
+    public async Task TypeColumnIsNotExistsInEntityAsyncTest()
     {
-      _ = Assert.ThrowsAsync<DomainBuilderException>(async () =>
+      _ = await Assert.ThrowsAsync<DomainBuilderException>(async () =>
         (await BuildDomainAsync(DomainUpgradeMode.Recreate, typeof(wrongModel4.Document))).Dispose());
     }
 

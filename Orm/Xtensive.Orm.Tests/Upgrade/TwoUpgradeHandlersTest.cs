@@ -35,12 +35,12 @@ namespace Xtensive.Orm.Tests.Upgrade
     }
 
     [Test]
-    public void MainAsyncTest()
+    public async Task MainAsyncTest()
     {
       var configuration = DomainConfigurationFactory.Create();
       configuration.Types.Register(typeof(UpgradeHandler1));
       configuration.Types.Register(typeof(UpgradeHandler2));
-      _ = Assert.ThrowsAsync<DomainBuilderException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
+      _ = await Assert.ThrowsAsync<DomainBuilderException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
     }
   }
 }
