@@ -87,7 +87,7 @@ namespace Xtensive.Orm.Tests.Upgrade
       await TestWithoutChangesAsync(DomainUpgradeMode.Perform);
 
     [Test]
-    public async Task ValidateWithChangesTest() =>
+    public Task ValidateWithChangesTest() =>
       TestWithChanges(DomainUpgradeMode.Validate, true);
 
     [Test]
@@ -95,7 +95,7 @@ namespace Xtensive.Orm.Tests.Upgrade
       await TestWithChangesAsync(DomainUpgradeMode.Validate, true);
 
     [Test]
-    public async Task PerformSafelyWithChangesTest() =>
+    public Task PerformSafelyWithChangesTest() =>
       TestWithChanges(DomainUpgradeMode.PerformSafely, false);
 
     [Test]
@@ -103,7 +103,7 @@ namespace Xtensive.Orm.Tests.Upgrade
       await TestWithChangesAsync(DomainUpgradeMode.PerformSafely, false);
 
     [Test]
-    public async Task PerformWithChangesTest() =>
+    public Task PerformWithChangesTest() =>
       TestWithChanges(DomainUpgradeMode.Perform, false);
 
     [Test]
