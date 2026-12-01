@@ -89,10 +89,10 @@ namespace Xtensive.Orm.Tests.Storage
     }
 
     [Test]
-    public void ExecuteWithoutTransactionAsyncTest()
+    public async Task ExecuteWithoutTransactionAsyncTest()
     {
       using (var session = Domain.OpenSession()) {
-        var ex = Assert.ThrowsAsync<InvalidOperationException>(
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(
           async() => await session.Query.ExecuteAsync(q => q.All<Order>()));
         Assert.That(ex.Message,
           Is.EqualTo(Strings.ExActiveTransactionIsRequiredForThisOperationUseSessionOpenTransactionToOpenIt));

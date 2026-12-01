@@ -159,7 +159,7 @@ namespace Xtensive.Orm.Web.Tests
         nameof(MiddlewareTestController.ManualSessionRemoval));
 
       using (var host = await hostBuilder.StartAsync()) {
-        Assert.DoesNotThrowAsync(async () => await host.GetTestClient().GetAsync("/"));
+        await Assert.DoesNotThrowAsync(async () => await host.GetTestClient().GetAsync("/"));
       }
     }
 
@@ -170,7 +170,7 @@ namespace Xtensive.Orm.Web.Tests
         nameof(MiddlewareTestController.ManualTransactionRemoval));
 
       using (var host = await hostBuilder.StartAsync()) {
-        Assert.DoesNotThrowAsync(async () => await host.GetTestClient().GetAsync("/"));
+        await Assert.DoesNotThrowAsync(async () => await host.GetTestClient().GetAsync("/"));
       }
     }
 

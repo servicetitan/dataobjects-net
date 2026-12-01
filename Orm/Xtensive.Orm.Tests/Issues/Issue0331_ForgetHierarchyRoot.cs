@@ -49,10 +49,10 @@ namespace Xtensive.Orm.Tests.Issues
     }
 
     [Test]
-    public void DomainBuildAsyncTest()
+    public async Task DomainBuildAsyncTest()
     {
       var configuration = BuildConfiguration();
-      _ = Assert.ThrowsAsync<DomainBuilderException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
+      _ = await Assert.ThrowsAsync<DomainBuilderException>(async () => (await Domain.BuildAsync(configuration)).Dispose());
     }
 
     private static DomainConfiguration BuildConfiguration()

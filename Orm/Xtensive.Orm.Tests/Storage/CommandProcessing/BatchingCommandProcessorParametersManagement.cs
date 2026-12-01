@@ -397,7 +397,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, parametersDontFitInSingleCommand)));
 
         using (counter.Attach()) {
-          _ = Assert.ThrowsAsync<ParametersLimitExceededException>(async () => (await result.ExecuteAsync()).Run());
+          _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(async () => (await result.ExecuteAsync()).Run());
         }
         Assert.That(result.Task.Result.Count, Is.EqualTo(0));
         Assert.That(counter.Count, Is.EqualTo(0));
@@ -436,7 +436,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, parametersDontFitInSingleCommand)));
 
         using (counter.Attach()) {
-          _ = Assert.ThrowsAsync<ParametersLimitExceededException>(
+          _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(
             async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
         }
 
@@ -486,7 +486,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, parametersDontFitInSingleCommand)));
 
         using (counter.Attach()) {
-          _ = Assert.ThrowsAsync<ParametersLimitExceededException>(
+          _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(
             async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
         }
         Assert.That(counter.Count, Is.EqualTo(1));
@@ -528,7 +528,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
         _ = session.Query.CreateDelayedQuery(q =>
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, parametersFitInSingleCommand)));
 
-        _ = Assert.ThrowsAsync<ParametersLimitExceededException>(
+        _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(
           async () => (await session.Query.All<ALotOfFieldsEntityValid>().ExecuteAsync()).Run());
         Assert.That(result.Any(), Is.False);
       }
@@ -572,7 +572,7 @@ namespace Xtensive.Orm.Tests.Storage.CommandProcessing
           q.All<ALotOfFieldsEntityValid>().Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, parametersFitInSingleCommand)));
 
         using (counter.Attach()) {
-          _ = Assert.ThrowsAsync<ParametersLimitExceededException>(
+          _ = await Assert.ThrowsAsync<ParametersLimitExceededException>(
             async () => (await session.Query.All<ALotOfFieldsEntityValid>()
              .Where(e => e.Id.In(IncludeAlgorithm.ComplexCondition, parametersDontFitInSingleCommand)).ExecuteAsync()).Run());
         }

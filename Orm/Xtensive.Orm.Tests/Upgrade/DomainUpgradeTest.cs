@@ -163,14 +163,14 @@ namespace Xtensive.Orm.Tests.Upgrade
       (await BuildDomainAsync(1, DomainUpgradeMode.Recreate, missingTypeSet).ConfigureAwait(false)).Dispose();
 
       (await BuildDomainAsync(1, DomainUpgradeMode.PerformSafely, syncedTypeSet).ConfigureAwait(false)).Dispose();
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
         await BuildDomainAsync(1, DomainUpgradeMode.PerformSafely, missingTypeSet));
 
       (await BuildDomainAsync(1, DomainUpgradeMode.Validate, syncedTypeSet).ConfigureAwait(false)).Dispose();
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
         (await BuildDomainAsync(1, DomainUpgradeMode.Validate, missingTypeSet)).Dispose());
 
-      _ = Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
+      _ = await Assert.ThrowsAsync<SchemaSynchronizationException>(async () =>
         (await BuildDomainAsync(1, DomainUpgradeMode.Validate, OrdersModelTypeSet)).Dispose());
     }
 

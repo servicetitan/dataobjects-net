@@ -106,13 +106,13 @@ namespace Xtensive.Orm.Tests.Storage.Prefetch
 
         var detector = new QueryExecutionDetector();
         using (detector.Attach(s)) {
-          _ = Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync(nonExistingKey));
+          _ = await Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync(nonExistingKey));
         }
         Assert.That(detector.DbCommandsDetected, Is.True);
         detector.Reset();
 
         using (detector.Attach(s)) {
-          _ = Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync(nonExistingKey));
+          _ = await Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync(nonExistingKey));
         }
         Assert.That(detector.DbCommandsDetected, Is.False);
         detector.Reset();
@@ -215,13 +215,13 @@ namespace Xtensive.Orm.Tests.Storage.Prefetch
 
         var detector = new QueryExecutionDetector();
         using (detector.Attach(s)) {
-          _ = Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync<Customer>(new object[] { inexistentId }));
+          _ = await Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync<Customer>(new object[] { inexistentId }));
         }
         Assert.That(detector.DbCommandsDetected, Is.True);
         detector.Reset();
 
         using (detector.Attach(s)) {
-          _ = Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync<Customer>(new object[] { inexistentId }));
+          _ = await Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync<Customer>(new object[] { inexistentId }));
         }
         Assert.That(detector.DbCommandsDetected, Is.False);
         detector.Reset();
@@ -237,13 +237,13 @@ namespace Xtensive.Orm.Tests.Storage.Prefetch
 
         var detector = new QueryExecutionDetector();
         using (detector.Attach(s)) {
-          _ = Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync<Customer>(inexistentId));
+          _ = await Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync<Customer>(inexistentId));
         }
         Assert.That(detector.DbCommandsDetected, Is.True);
         detector.Reset();
 
         using (detector.Attach(s)) {
-          _ = Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync<Customer>(inexistentId));
+          _ = await Assert.ThrowsAsync<KeyNotFoundException>(async () => await s.Query.SingleAsync<Customer>(inexistentId));
         }
         Assert.That(detector.DbCommandsDetected, Is.False);
         detector.Reset();

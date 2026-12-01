@@ -637,7 +637,7 @@ namespace Xtensive.Orm.Tests.Storage.Prefetch
         var b = (await session.Query.All<Track>()
           .Prefetch(t => t.Album.Title).ExecuteAsync())
           .ToList();
-        _ = Assert.ThrowsAsync<KeyNotFoundException>(async () => (await session.Query.All<Track>()
+        _ = await Assert.ThrowsAsync<KeyNotFoundException>(async () => (await session.Query.All<Track>()
           .Prefetch(t => t.PersistenceState).ExecuteAsync())
           .ToList());
         var d = (await session.Query.Many<PrefetchModel.OfferContainer>([Key.Create<PrefetchModel.OfferContainer>(Domain, 1)])

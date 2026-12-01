@@ -94,7 +94,7 @@ namespace Xtensive.Orm.Web.Tests
         });
 
       using (var host = await hostBuilder.StartAsync()) {
-        var ex = Assert.ThrowsAsync<InvalidOperationException>(async () => await host.GetTestClient().GetAsync("/"));
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await host.GetTestClient().GetAsync("/"));
         Assert.That(ex.Message.Contains("Domain is not found"), Is.True);
       }
     }
@@ -158,7 +158,7 @@ namespace Xtensive.Orm.Web.Tests
         nameof(ActionFilterTestController.ManualSessionRemoval));
 
       using (var host = await hostBuilder.StartAsync()) {
-        var ex = Assert.ThrowsAsync<InvalidOperationException>(async () => await host.GetTestClient().GetAsync("/"));
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await host.GetTestClient().GetAsync("/"));
         Assert.That(ex.Message.Contains("Session or TransactionScope no longer exists in HttpContext"), Is.True);
       }
     }
@@ -170,7 +170,7 @@ namespace Xtensive.Orm.Web.Tests
         nameof(ActionFilterTestController.ManualTransactionRemoval));
 
       using (var host = await hostBuilder.StartAsync()) {
-        var ex = Assert.ThrowsAsync<InvalidOperationException>(async () => await host.GetTestClient().GetAsync("/"));
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await host.GetTestClient().GetAsync("/"));
         Assert.That(ex.Message.Contains("Session or TransactionScope no longer exists in HttpContext"), Is.True);
       }
     }

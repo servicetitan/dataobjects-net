@@ -91,7 +91,7 @@ namespace Xtensive.Orm.Tests.Storage
         before++;
       }
 
-      _ = Assert.ThrowsAsync<NotSupportedException>(async () => { await foreach (var i in result.AsAsyncEnumerable()) { } });
+      _ = await Assert.ThrowsAsync<NotSupportedException>(async () => { await foreach (var i in result.AsAsyncEnumerable()) { } });
     }
 
     [Test]
