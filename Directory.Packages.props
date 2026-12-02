@@ -33,6 +33,6 @@
     <PackageVersion Include="Npgsql"                                    Version="10.0.0"      />
     <PackageVersion Include="NUnit"                                     Version="5.0.0"      />
     <PackageVersion Include="NUnit3TestAdapter"                         Version="6.3.1"       />
-    <PackageVersion Include="Oracle.ManagedDataAccess.Core"             Version="23.7.0"      />
+    <PackageVersion Include="Oracle.ManagedDataAccess.Core"             Version="23.26.401"      />
   </ItemGroup>
 </Project>
