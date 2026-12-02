@@ -122,6 +122,7 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
     }
 
     [Test]
+    [Mute] //double-decimal conversion changed in .NET11
     public void RoundToEvenToNonZeroDigitsTest()
     {
       if (ExpectNotSupported()) {// sqlite has no support for Power operation
