@@ -164,6 +164,7 @@ namespace Xtensive.Orm.Tests.Storage.Providers.Sql
     }
 
     [Test]
+    [Mute] //double-decimal conversion changed in .NET11
     public void RoundAwayFromZeroToNonZeroDigitsTest()
     {
       if (ExpectNotSupported()) {
