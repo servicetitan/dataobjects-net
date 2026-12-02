@@ -49,11 +49,11 @@
 
   <!--Release and Debug are for final builds, builds on build server, etc. Target frameworks are configurable here -->
   <PropertyGroup Label="Defaults"
-      Condition="$(Configuration.Contains('NET10')) == 'false' AND $(Configuration.Contains('NET8')) == 'false'">
+      Condition="$(Configuration.Contains('NET11')) == 'false' AND $(Configuration.Contains('NET8')) == 'false'">
     <Configuration Condition="$(Configuration) == ''">Debug</Configuration>
     <TargetFrameworks>$(TargetFrameworks)</TargetFrameworks>  <!-- the property -->
     <TargetFrameworks Condition="'$(TargetFrameworks)'==''">$(DO_TargetFrameworks)</TargetFrameworks> <!-- env var -->
-    <TargetFrameworks Condition="'$(TargetFrameworks)'==''">net10.0</TargetFrameworks> <!-- fallback to default -->
+    <TargetFrameworks Condition="'$(TargetFrameworks)'==''">net11.0</TargetFrameworks> <!-- fallback to default -->
   </PropertyGroup>
 
   <PropertyGroup Condition = "$(Configuration.Contains('Debug')) == 'true' AND $(MSBuildProjectName.Contains('Tests.VB')) == 'false'">
@@ -66,8 +66,8 @@
    <DefineConstants>$(DefineConstants);TRACE</DefineConstants>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(TargetFramework)'=='net10.0'">
-    <LangVersion>14.0</LangVersion> <!-- default language for net10.0 -->
+  <PropertyGroup Condition="'$(TargetFramework)'=='net11.0'">
+    <LangVersion>15.0</LangVersion> <!-- default language for net11.0 -->
   </PropertyGroup>
   <PropertyGroup>
     <NoLogo>true</NoLogo>

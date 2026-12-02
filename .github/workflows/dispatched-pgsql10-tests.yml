@@ -83,7 +83,7 @@ jobs:
     if: ${{ contains(inputs.additional_versions, 'pgsql110') }}
     strategy:
       matrix:
-        net: [ 'net8.0', 'net10.0' ]
+        net: [ 'net11.0' ]
     uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@master
     with:
       storage: pgsql110
@@ -103,7 +103,7 @@ jobs:
     if: ${{ contains(inputs.additional_versions, 'pgsql120') }}
     strategy:
       matrix:
-        net: [ 'net8.0', 'net10.0' ]
+        net: [ 'net11.0' ]
     uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@master
     with:
       storage: pgsql120
@@ -124,7 +124,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        net: [ 'net8.0', 'net10.0' ]
+        net: [ 'net11.0' ]
     uses: DataObjects-NET/dataobjects-net/.github/workflows/reusable-storage-dependant-tests.yml@master
     with:
       storage: pgsql130
