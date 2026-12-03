@@ -8,7 +8,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 env:
-  DO_TargetFrameworks: net10.0
+  DO_TargetFrameworks: net11.0
 jobs:
   build-and-test:
     name: build-and-test
@@ -23,7 +23,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10
+          dotnet-version: 11
       - name: Build
         run: dotnet build -c Release -v q
       - name: Tests.Core

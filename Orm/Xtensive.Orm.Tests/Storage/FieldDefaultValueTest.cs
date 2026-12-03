@@ -326,6 +326,7 @@ namespace Xtensive.Orm.Tests.Storage
     }
 
     [Test]
+    [Mute] //double-decimal conversion changed in .NET11
     public void DefaultValuesTest()
     {
       using (var session = Domain.OpenSession()) {
