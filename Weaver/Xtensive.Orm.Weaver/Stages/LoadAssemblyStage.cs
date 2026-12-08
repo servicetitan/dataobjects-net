@@ -6,6 +6,7 @@
 
 using System.IO;
 using Mono.Cecil;
+using Mono.Cecil.Cil;
 
 namespace Xtensive.Orm.Weaver.Stages
 {
@@ -21,27 +22,23 @@ namespace Xtensive.Orm.Weaver.Stages
         return ActionResult.Failure;
       }
 
-      if (configuration.ProcessDebugSymbols) {
-        var debugSymbolsFile = FileHelper.GetDebugSymbolsFile(inputFile);
-        if (!FileHelper.HasDebugSymbols(inputFile)) {
-          configuration.ProcessDebugSymbols = false;
-          context.Logger.Write(MessageCode.WarningDebugSymbolsFileIsNotFound, debugSymbolsFile);
-        }
-      }
-
       var readerParameters = new ReaderParameters {
         ReadingMode = ReadingMode.Deferred,
         AssemblyResolver = context.AssemblyResolver,
         MetadataResolver = context.MetadataResolver,
         InMemory = true,
         ReadWrite = inputFile==context.OutputFile,
-        // will be used DefaultSymbolReaderProvider
-        // it can identify pdb file by module
-        // so there is no need to open stream and set SymbolReaderProvider
-        ReadSymbols = configuration.ProcessDebugSymbols
+        ReadSymbols = configuration.ProcessDebugSymbols,
+        // Finds an embedded PDB or a .pdb file next to the assembly. Does not throw if there are no symbols.
+        SymbolReaderProvider = configuration.ProcessDebugSymbols ? new DefaultSymbolReaderProvider(throwIfNoSymbol: false) : null,
       };
 
       context.TargetModule = ModuleDefinition.ReadModule(inputFile, readerParameters);
+
+      if (configuration.ProcessDebugSymbols && !context.TargetModule.HasSymbols) {
+        configuration.ProcessDebugSymbols = false;
+        context.Logger.Write(MessageCode.WarningDebugSymbolsFileIsNotFound, FileHelper.GetDebugSymbolsFile(inputFile));
+      }
 
       return ActionResult.Success;
     }
