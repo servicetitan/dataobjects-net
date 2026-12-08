@@ -5,8 +5,6 @@
 // Created:    2013.08.19
 
 using System.IO;
-using Mono.Cecil;
-using Mono.Cecil.Cil;
 
 namespace Xtensive.Orm.Weaver.Stages
 {
