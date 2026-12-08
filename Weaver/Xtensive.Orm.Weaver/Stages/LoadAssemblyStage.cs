@@ -12,7 +12,6 @@ namespace Xtensive.Orm.Weaver.Stages
   {
     public override ActionResult Execute(ProcessorContext context)
     {
-      var configuration = context.Configuration;
       var inputFile = context.InputFile;
 
       if (string.IsNullOrEmpty(inputFile) || !File.Exists(inputFile)) {
@@ -20,7 +19,7 @@ namespace Xtensive.Orm.Weaver.Stages
         return ActionResult.Failure;
       }
 
-      context.TargetModule = FileHelper.ProcessPdb(context, inputFile, readWrite: inputFile == context.OutputFile);
+      context.TargetModule = FileHelper.ReadModuleWithSymbols(context, inputFile, readWrite: inputFile == context.OutputFile);
 
       return ActionResult.Success;
     }

@@ -21,15 +21,7 @@ namespace Xtensive.Orm.Weaver.Stages
         return ActionResult.Failure;
       }
 
-      if (configuration.ProcessDebugSymbols) {
-        var debugSymbolsFile = FileHelper.GetDebugSymbolsFile(inputFile);
-        if (!FileHelper.HasDebugSymbols(inputFile)) {
-          configuration.ProcessDebugSymbols = false;
-          context.Logger.Write(MessageCode.WarningDebugSymbolsFileIsNotFound, debugSymbolsFile);
-        }
-      }
-
-      var targetModule = FileHelper.ProcessPdb(context, inputFile, readWrite: true);
+      var targetModule = FileHelper.ReadModuleWithSymbols(context, inputFile, readWrite: true);
 
       if (context.Configuration.MakeBackup)
         FileHelper.CopyWithPdb(context, inputFile, FileHelper.GetBackupFile(inputFile));
