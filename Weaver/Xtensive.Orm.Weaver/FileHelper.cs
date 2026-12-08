@@ -68,7 +68,7 @@ namespace Xtensive.Orm.Weaver
         stream.Write(StampFileData);
     }
 
-    public static ModuleDefinition ProcessPdb(ProcessorContext context, string inputFile, bool readWrite)
+    public static ModuleDefinition ReadModuleWithSymbols(ProcessorContext context, string inputFile, bool readWrite)
     {
       var configuration = context.Configuration;
       var readerParameters = new ReaderParameters {
