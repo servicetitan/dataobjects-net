@@ -23,7 +23,7 @@ namespace Xtensive.Orm.Weaver.Stages
 
       if (configuration.ProcessDebugSymbols) {
         var debugSymbolsFile = FileHelper.GetDebugSymbolsFile(inputFile);
-        if (!File.Exists(debugSymbolsFile)) {
+        if (!FileHelper.HasDebugSymbols(inputFile)) {
           configuration.ProcessDebugSymbols = false;
           context.Logger.Write(MessageCode.WarningDebugSymbolsFileIsNotFound, debugSymbolsFile);
         }

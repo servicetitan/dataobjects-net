@@ -4,8 +4,8 @@
 // Created by: Denis Krjuchkov
 // Created:    2013.08.20
 
-using System;
 using System.IO;
+using System.Reflection.PortableExecutable;
 
 namespace Xtensive.Orm.Weaver
 {
@@ -16,6 +16,16 @@ namespace Xtensive.Orm.Weaver
     public static string GetDebugSymbolsFile(string file)
     {
       return Path.ChangeExtension(file, ".pdb");
+    }
+
+    public static bool HasDebugSymbols(string assemblyFile)
+    {
+      if (File.Exists(GetDebugSymbolsFile(assemblyFile))) {
+        return true;
+      }
+      // DebugType=embedded: symbols live inside the assembly, there is no .pdb file
+      using PEReader peReader = new(File.OpenRead(assemblyFile));
+      return peReader.ReadDebugDirectory().Any(e => e.Type==DebugDirectoryEntryType.EmbeddedPortablePdb);
     }
 
     public static string GetStatusFile(string file)
@@ -50,8 +60,10 @@ namespace Xtensive.Orm.Weaver
       File.Copy(sourceFile, targetFile, true);
       if (context.Configuration.ProcessDebugSymbols) {
         var sourcePdb = GetDebugSymbolsFile(sourceFile);
-        var targetPdb = GetDebugSymbolsFile(targetFile);
-        File.Copy(sourcePdb, targetPdb, true);
+        // embedded PDB is already part of the copied assembly
+        if (File.Exists(sourcePdb)) {
+          File.Copy(sourcePdb, GetDebugSymbolsFile(targetFile), true);
+        }
       }
     }
 
