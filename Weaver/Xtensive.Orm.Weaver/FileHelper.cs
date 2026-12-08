@@ -25,7 +25,7 @@ namespace Xtensive.Orm.Weaver
       }
       // DebugType=embedded: symbols live inside the assembly, there is no .pdb file
       using PEReader peReader = new(File.OpenRead(assemblyFile));
-      return peReader.ReadDebugDirectory().Any(e => e.Type==DebugDirectoryEntryType.EmbeddedPortablePdb);
+      return peReader.ReadDebugDirectory().Any(e => e.Type == DebugDirectoryEntryType.EmbeddedPortablePdb);
     }
 
     public static string GetStatusFile(string file)
