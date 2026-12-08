@@ -6,6 +6,8 @@
 
 using System.IO;
 using System.Reflection.PortableExecutable;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
 
 namespace Xtensive.Orm.Weaver
 {
@@ -74,6 +76,29 @@ namespace Xtensive.Orm.Weaver
 
       using (var stream = File.OpenWrite(file))
         stream.Write(StampFileData);
+    }
+
+    public static ModuleDefinition ProcessPdb(ProcessorContext context, string inputFile, bool readWrite)
+    {
+      var configuration = context.Configuration;
+      var readerParameters = new ReaderParameters {
+        ReadingMode = ReadingMode.Deferred,
+        AssemblyResolver = context.AssemblyResolver,
+        MetadataResolver = context.MetadataResolver,
+        InMemory = true,
+        ReadWrite = readWrite,
+        ReadSymbols = configuration.ProcessDebugSymbols,
+        // Finds an embedded PDB or a .pdb file next to the assembly. Does not throw if there are no symbols.
+        SymbolReaderProvider = configuration.ProcessDebugSymbols ? new DefaultSymbolReaderProvider(throwIfNoSymbol: false) : null
+      };
+
+      var targetModule = ModuleDefinition.ReadModule(inputFile, readerParameters);
+
+      if (configuration.ProcessDebugSymbols && !targetModule.HasSymbols) {
+        configuration.ProcessDebugSymbols = false;
+        context.Logger.Write(MessageCode.WarningDebugSymbolsFileIsNotFound, GetDebugSymbolsFile(inputFile));
+      }
+      return targetModule;
     }
   }
 }

@@ -1,5 +1,6 @@
 using System.IO;
 using Mono.Cecil;
+using Mono.Cecil.Cil;
 
 namespace Xtensive.Orm.Weaver.Stages
 {
@@ -29,19 +30,7 @@ namespace Xtensive.Orm.Weaver.Stages
         }
       }
 
-      var readerParameters = new ReaderParameters {
-        ReadingMode = ReadingMode.Deferred,
-        AssemblyResolver = context.AssemblyResolver,
-        MetadataResolver = context.MetadataResolver,
-        InMemory = true,
-        ReadWrite = true,
-        // will be used DefaultSymbolReaderProvider
-        // it can identify pdb file by module
-        // so there is no need to open stream and set SymbolReaderProvider
-        ReadSymbols = configuration.ProcessDebugSymbols
-      };
-
-      var targetModule = ModuleDefinition.ReadModule(inputFile, readerParameters);
+      var targetModule = FileHelper.ProcessPdb(context, inputFile, readWrite: true);
 
       if (context.Configuration.MakeBackup)
         FileHelper.CopyWithPdb(context, inputFile, FileHelper.GetBackupFile(inputFile));

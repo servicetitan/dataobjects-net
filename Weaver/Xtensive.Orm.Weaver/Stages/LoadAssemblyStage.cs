@@ -22,23 +22,7 @@ namespace Xtensive.Orm.Weaver.Stages
         return ActionResult.Failure;
       }
 
-      var readerParameters = new ReaderParameters {
-        ReadingMode = ReadingMode.Deferred,
-        AssemblyResolver = context.AssemblyResolver,
-        MetadataResolver = context.MetadataResolver,
-        InMemory = true,
-        ReadWrite = inputFile==context.OutputFile,
-        ReadSymbols = configuration.ProcessDebugSymbols,
-        // Finds an embedded PDB or a .pdb file next to the assembly. Does not throw if there are no symbols.
-        SymbolReaderProvider = configuration.ProcessDebugSymbols ? new DefaultSymbolReaderProvider(throwIfNoSymbol: false) : null,
-      };
-
-      context.TargetModule = ModuleDefinition.ReadModule(inputFile, readerParameters);
-
-      if (configuration.ProcessDebugSymbols && !context.TargetModule.HasSymbols) {
-        configuration.ProcessDebugSymbols = false;
-        context.Logger.Write(MessageCode.WarningDebugSymbolsFileIsNotFound, FileHelper.GetDebugSymbolsFile(inputFile));
-      }
+      context.TargetModule = FileHelper.ProcessPdb(context, inputFile, readWrite: inputFile == context.OutputFile);
 
       return ActionResult.Success;
     }
