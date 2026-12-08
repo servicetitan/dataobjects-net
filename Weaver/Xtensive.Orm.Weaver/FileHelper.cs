@@ -4,8 +4,9 @@
 // Created by: Denis Krjuchkov
 // Created:    2013.08.20
 
-using System;
 using System.IO;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
 
 namespace Xtensive.Orm.Weaver
 {
@@ -50,8 +51,10 @@ namespace Xtensive.Orm.Weaver
       File.Copy(sourceFile, targetFile, true);
       if (context.Configuration.ProcessDebugSymbols) {
         var sourcePdb = GetDebugSymbolsFile(sourceFile);
-        var targetPdb = GetDebugSymbolsFile(targetFile);
-        File.Copy(sourcePdb, targetPdb, true);
+        // embedded PDB is already part of the copied assembly
+        if (File.Exists(sourcePdb)) {
+          File.Copy(sourcePdb, GetDebugSymbolsFile(targetFile), true);
+        }
       }
     }
 
@@ -62,6 +65,29 @@ namespace Xtensive.Orm.Weaver
 
       using (var stream = File.OpenWrite(file))
         stream.Write(StampFileData);
+    }
+
+    public static ModuleDefinition ReadModuleWithSymbols(ProcessorContext context, string inputFile, bool readWrite)
+    {
+      var configuration = context.Configuration;
+      var readerParameters = new ReaderParameters {
+        ReadingMode = ReadingMode.Deferred,
+        AssemblyResolver = context.AssemblyResolver,
+        MetadataResolver = context.MetadataResolver,
+        InMemory = true,
+        ReadWrite = readWrite,
+        ReadSymbols = configuration.ProcessDebugSymbols,
+        // Finds an embedded PDB or a .pdb file next to the assembly. Does not throw if there are no symbols.
+        SymbolReaderProvider = configuration.ProcessDebugSymbols ? new DefaultSymbolReaderProvider(throwIfNoSymbol: false) : null
+      };
+
+      var targetModule = ModuleDefinition.ReadModule(inputFile, readerParameters);
+
+      if (configuration.ProcessDebugSymbols && !targetModule.HasSymbols) {
+        configuration.ProcessDebugSymbols = false;
+        context.Logger.Write(MessageCode.WarningDebugSymbolsFileIsNotFound, GetDebugSymbolsFile(inputFile));
+      }
+      return targetModule;
     }
   }
 }

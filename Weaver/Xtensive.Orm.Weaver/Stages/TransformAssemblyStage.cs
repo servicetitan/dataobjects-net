@@ -21,27 +21,7 @@ namespace Xtensive.Orm.Weaver.Stages
         return ActionResult.Failure;
       }
 
-      if (configuration.ProcessDebugSymbols) {
-        var debugSymbolsFile = FileHelper.GetDebugSymbolsFile(inputFile);
-        if (!File.Exists(debugSymbolsFile)) {
-          configuration.ProcessDebugSymbols = false;
-          context.Logger.Write(MessageCode.WarningDebugSymbolsFileIsNotFound, debugSymbolsFile);
-        }
-      }
-
-      var readerParameters = new ReaderParameters {
-        ReadingMode = ReadingMode.Deferred,
-        AssemblyResolver = context.AssemblyResolver,
-        MetadataResolver = context.MetadataResolver,
-        InMemory = true,
-        ReadWrite = true,
-        // will be used DefaultSymbolReaderProvider
-        // it can identify pdb file by module
-        // so there is no need to open stream and set SymbolReaderProvider
-        ReadSymbols = configuration.ProcessDebugSymbols
-      };
-
-      var targetModule = ModuleDefinition.ReadModule(inputFile, readerParameters);
+      var targetModule = FileHelper.ReadModuleWithSymbols(context, inputFile, readWrite: true);
 
       if (context.Configuration.MakeBackup)
         FileHelper.CopyWithPdb(context, inputFile, FileHelper.GetBackupFile(inputFile));
