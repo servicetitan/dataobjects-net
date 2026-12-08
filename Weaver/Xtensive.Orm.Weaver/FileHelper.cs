@@ -5,7 +5,6 @@
 // Created:    2013.08.20
 
 using System.IO;
-using System.Reflection.PortableExecutable;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
