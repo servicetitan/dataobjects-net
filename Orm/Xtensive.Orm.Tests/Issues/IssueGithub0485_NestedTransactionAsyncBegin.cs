@@ -57,7 +57,7 @@ namespace Xtensive.Orm.Tests.Issues
 
       // Opening a nested transaction saves pending changes first. The async overload has to save them
       // asynchronously, so a canceled token stops the save instead of being ignored.
-      _ = Assert.CatchAsync<OperationCanceledException>(
+      _ = await Assert.CatchAsync<OperationCanceledException>(
         async () => await session.OpenTransactionAsync(TransactionOpenMode.New, cts.Token));
     }
 
@@ -72,14 +72,14 @@ namespace Xtensive.Orm.Tests.Issues
 
       using var cts = new CancellationTokenSource();
       cts.Cancel();
-      _ = Assert.CatchAsync<OperationCanceledException>(
+      _ = await Assert.CatchAsync<OperationCanceledException>(
         async () => await session.OpenTransactionAsync(TransactionOpenMode.New, cts.Token));
 
       // The nested transaction never began, so the session must still be in the outer one,
       // and the outer one must still roll back cleanly.
       Assert.That(session.Transaction, Is.SameAs(outerTransaction));
       Assert.That(outerTransaction.State, Is.EqualTo(TransactionState.Active));
-      Assert.DoesNotThrowAsync(async () => await outerScope.DisposeAsync());
+      await Assert.DoesNotThrowAsync(async () => await outerScope.DisposeAsync());
       Assert.That(outerTransaction.State, Is.EqualTo(TransactionState.RolledBack));
       Assert.That(session.Transaction, Is.Null);
     }
