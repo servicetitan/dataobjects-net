@@ -1865,10 +1865,8 @@ namespace Xtensive.Orm.Linq
       var fulltextFields = new ColumnInfo[columnAccessLambdas.Length];
       int i = 0;
       foreach (var lambda in columnAccessLambdas) {
-        var field = FieldExtractor.Extract(lambda, elementType, domainType);
-        if (field.Column == null)
-          throw new InvalidOperationException(string.Format(Strings.FieldXIsComplexAndCannotBeUsedForSearch, lambda.Body));
-        fulltextFields[i++] = field.Column;
+        fulltextFields[i++] = FieldExtractor.Extract(lambda, elementType, domainType).Column
+          ?? throw new InvalidOperationException(string.Format(Strings.FieldXIsComplexAndCannotBeUsedForSearch, lambda.Body));
       }
       return fulltextFields;
     }
