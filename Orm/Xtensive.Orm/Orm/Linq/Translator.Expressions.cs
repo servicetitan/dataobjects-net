@@ -651,9 +651,9 @@ namespace Xtensive.Orm.Linq
       Expression searchColumns;
       Expression topNByRank;
       ArrangeContainsTableParameters(parameters, out rawSearchCriteria, out searchColumns, out topNByRank);
-      IList<ColumnInfo> searchableColumns = (searchColumns != null)
+      IReadOnlyList<ColumnInfo> searchableColumns = (searchColumns != null)
         ? GetColumnsToSearch((ConstantExpression) searchColumns, elementType, type)
-        : new List<ColumnInfo>();
+        : [];
 
       // Prepare parameters
       Func<ParameterContext, string> compiledParameter;
@@ -1859,15 +1859,16 @@ namespace Xtensive.Orm.Linq
       return actualPropertyInfo ?? propertyInfo;
     }
 
-    private IList<ColumnInfo> GetColumnsToSearch(ConstantExpression arrayOfColumns, Type elementType, TypeInfo domainType)
+    private IReadOnlyList<ColumnInfo> GetColumnsToSearch(ConstantExpression arrayOfColumns, Type elementType, TypeInfo domainType)
     {
       var columnAccessLambdas = (LambdaExpression[])arrayOfColumns.Value;
-      var fulltextFields = new List<ColumnInfo>(columnAccessLambdas.Length);
+      var fulltextFields = new ColumnInfo[columnAccessLambdas.Length];
+      int i = 0;
       foreach (var lambda in columnAccessLambdas) {
         var field = FieldExtractor.Extract(lambda, elementType, domainType);
         if (field.Column == null)
           throw new InvalidOperationException(string.Format(Strings.FieldXIsComplexAndCannotBeUsedForSearch, lambda.Body));
-        fulltextFields.Add(field.Column);
+        fulltextFields[i++] = field.Column;
       }
       return fulltextFields;
     }
