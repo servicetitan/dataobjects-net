@@ -96,7 +96,7 @@ namespace Xtensive.Orm.Rse.Providers
       ArgumentNullException.ThrowIfNull(header);
       Type = type;
       Header = header;
-      Sources = (sources.Any(p => p is null))
+      Sources = Array.IndexOf(sources, null) >= 0
         ? throw new ArgumentNullException(nameof(header))
         : sources;
     }
