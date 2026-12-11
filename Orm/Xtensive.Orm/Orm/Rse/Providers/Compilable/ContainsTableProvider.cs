@@ -68,7 +68,7 @@ namespace Xtensive.Orm.Rse.Providers
       FullFeatured = fullFeatured;
       PrimaryIndex = new IndexInfoRef(index.PrimaryIndex);
       TargetColumns = targetColumns.Select(tc => index.Columns.First(c => c.Column == tc))
-        .ToList();
+        .ToArray();
       TopN = topNByRank;
     }
   }
