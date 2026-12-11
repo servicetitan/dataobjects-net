@@ -93,8 +93,9 @@ namespace Xtensive.Orm.Rse.Providers
     /// <param name="sources"><see cref="Sources"/> property value.</param>
     protected Provider(ProviderType type, RecordSetHeader header, Provider[] sources)
     {
+      ArgumentNullException.ThrowIfNull(header);
       Type = type;
-      Header = header ?? throw new ArgumentNullException(nameof(header));
+      Header = header;
       Sources = (sources.Any(p => p is null))
         ? throw new ArgumentNullException(nameof(header))
         : sources;
