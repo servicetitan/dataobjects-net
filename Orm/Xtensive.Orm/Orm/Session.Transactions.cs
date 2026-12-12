@@ -458,7 +458,7 @@ namespace Xtensive.Orm
       IsolationLevel isolationLevel, bool isAutomatic, CancellationToken token)
     {
       var newTransaction = new Transaction(this, isolationLevel, isAutomatic, Transaction, GetNextSavepointName());
-      return OpenTransactionScope(newTransaction, false, token);
+      return OpenTransactionScope(newTransaction, true, token);
     }
 
     private async ValueTask<TransactionScope> OpenTransactionScope(
@@ -472,11 +472,19 @@ namespace Xtensive.Orm
       Events.NotifyTransactionOpening(transaction);
 
       Transaction = transaction;
-      if (isAsync) {
-        await transaction.BeginAsync(token).ConfigureAwaitFalse();
+      try {
+        if (isAsync) {
+          await transaction.BeginAsync(token).ConfigureAwaitFalse();
+        }
+        else {
+          transaction.Begin();
+        }
       }
-      else {
-        transaction.Begin();
+      catch {
+        // The transaction never began (for example, saving pending changes before a savepoint failed
+        // or was canceled), so the session goes back to the transaction it was in.
+        Transaction = transaction.Outer;
+        throw;
       }
 
       IDisposable logIndentScope = null;
