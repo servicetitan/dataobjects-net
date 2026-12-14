@@ -27,9 +27,7 @@ namespace Xtensive.Sql.Compiler
     {
       int textNodesLength = 0;
       foreach (var node in nodes) {
-        if (node is TextNode textNode) {
-          textNodesLength += textNode.Text.Length;
-        }
+        textNodesLength += (node as TextNode)?.Text.Length ?? 0;
       }
       var compiler = new PostCompiler(configuration, Math.Max(textNodesLength, estimatedResultLength));
       compiler.VisitNodes(nodes);
