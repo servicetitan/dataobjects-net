@@ -25,7 +25,10 @@ namespace Xtensive.Sql.Compiler
 
     public static string Process(IReadOnlyList<Node> nodes, SqlPostCompilerConfiguration configuration, int estimatedResultLength)
     {
-      var textNodesLength = nodes.OfType<TextNode>().Sum(o => o.Text.Length);
+      int textNodesLength = 0;
+      foreach (var node in nodes) {
+        textNodesLength += (node as TextNode)?.Text.Length ?? 0;
+      }
       var compiler = new PostCompiler(configuration, Math.Max(textNodesLength, estimatedResultLength));
       compiler.VisitNodes(nodes);
       return compiler.result.ToString();
