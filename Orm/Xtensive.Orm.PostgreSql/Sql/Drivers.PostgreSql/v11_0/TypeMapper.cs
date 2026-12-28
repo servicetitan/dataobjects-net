@@ -1,4 +1,4 @@
-// Copyright (C) 2009-2025 Xtensive LLC.
+// Copyright (C) 2009-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Denis Krjuchkov
@@ -12,7 +12,7 @@ using Npgsql;
 using NpgsqlTypes;
 using Xtensive.Reflection.PostgreSql;
 
-namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
+namespace Xtensive.Sql.Drivers.PostgreSql.v11
 {
   internal class TypeMapper : Sql.TypeMapper
   {
@@ -165,7 +165,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
           ? DBNull.Value
           : value is DateTime dtValue
             ? (object) DateTime.SpecifyKind(dtValue, DateTimeKind.Unspecified)
-            : throw ValueNotOfTypeError(nameof(WellKnownTypes.DateTimeType));
+            : throw ValueNotOfTypeError(nameof(DateTime));
       }
     }
 
@@ -185,7 +185,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
           ? DBNull.Value
           : value is DateTimeOffset dateTimeOffset
             ? (object) dateTimeOffset.ToUniversalTime()
-            : throw ValueNotOfTypeError(nameof(WellKnownTypes.DateTimeOffsetType));
+            : throw ValueNotOfTypeError(nameof(DateTimeOffset));
       }
     }
 
@@ -286,7 +286,7 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
         // not the 6-fractions version from PostgreSQL.
         return DateTimeOffset.MaxValue;
       }
-      if (value == DateTimeOffset.MaxValue || value == DateTimeOffset.MaxValue)
+      if (value == DateTimeOffset.MaxValue || value == DateTimeOffset.MinValue)
         return value;
 
       if (legacyTimestampBehaviorEnabled) {
@@ -315,6 +315,9 @@ namespace Xtensive.Sql.Drivers.PostgreSql.v11_0
     public TypeMapper(PostgreSql.Driver driver)
       : base(driver)
     {
+      var postgreServerInfo = driver.PostgreServerInfo;
+      legacyTimestampBehaviorEnabled = postgreServerInfo.LegacyTimestampBehavior;
+      defaultTimeZone = postgreServerInfo.DefaultTimeZone;
     }
   }
 }

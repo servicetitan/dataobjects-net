@@ -828,7 +828,7 @@ namespace Xtensive.Orm.Linq
             ref aggregateDescriptor);
           if (commonOriginDataSource != null) {
             var aggregateDescriptors = groupingDataSource.AggregateColumns
-              .Select(c => c.Descriptor)
+              .Select(static c => c.Descriptor)
               .Append(aggregateDescriptor)
               .ToArray();
 
@@ -1902,7 +1902,7 @@ namespace Xtensive.Orm.Linq
     private bool ShouldWrapDataSourceWithSelect(ItemProjectorExpression expression, IReadOnlyList<ColNum> columns) =>
       expression.DataSource.Type != ProviderType.Select
       || expression.DataSource.Header.Length != columns.Count
-      || columns.Select((c, i) => (c, i)).Any(x => x.c != x.i);
+      || columns.Select((c, i) => (c, i)).Any(static x => x.c != x.i);
 
     private Expression AddSubqueryColumn(Type columnType, CompilableProvider subquery)
     {

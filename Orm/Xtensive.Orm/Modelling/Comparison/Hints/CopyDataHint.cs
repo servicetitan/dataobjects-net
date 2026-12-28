@@ -50,7 +50,7 @@ namespace Xtensive.Modelling.Comparison.Hints
           .ToArray()),
         string.Join(", ", CopiedColumns.Select(pair => pair.Item2)
           .ToArray()),
-        string.Join(" and ", Identities.Select(pair => pair.ToString())
+        string.Join(" and ", Identities.Select(static pair => pair.ToString())
           .ToArray()));
     }
 

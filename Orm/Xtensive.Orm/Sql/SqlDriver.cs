@@ -119,8 +119,8 @@ namespace Xtensive.Sql
       }
 
       var taskGroups = tasks
-        .GroupBy(t => t.Catalog)
-        .ToDictionary(g => g.Key, g => g.ToList());
+        .GroupBy(static t => t.Catalog)
+        .ToDictionary(static g => g.Key, static g => g.ToList());
 
       var result = new SqlExtractionResult();
 
@@ -128,7 +128,7 @@ namespace Xtensive.Sql
         var catalogName = taskGroup.Key;
         var tasksForCatalog = taskGroup.Value;
 
-        if (tasksForCatalog.All(t => !t.AllSchemas)) {
+        if (tasksForCatalog.All(static t => !t.AllSchemas)) {
           // extracting all the schemes we need
           var schemasToExtract = tasksForCatalog.Select(static t => t.Schema).ToArray();
           var catalog = BuildExtractor(connection)
@@ -166,14 +166,14 @@ namespace Xtensive.Sql
       }
 
       var taskGroups = tasks
-        .GroupBy(t => t.Catalog)
-        .ToDictionary(g => g.Key, g => g.ToList());
+        .GroupBy(static t => t.Catalog)
+        .ToDictionary(static g => g.Key, static g => g.ToList());
 
       var result = new SqlExtractionResult();
 
       foreach (var (catalogName, sqlExtractionTasks) in taskGroups) {
         var extractor = await BuildExtractorAsync(connection, token).ConfigureAwaitFalse();
-        if (sqlExtractionTasks.All(t => !t.AllSchemas)) {
+        if (sqlExtractionTasks.All(static t => !t.AllSchemas)) {
           // extracting all the schemes we need
           var schemasToExtract = sqlExtractionTasks.Select(t => t.Schema).ToArray();
           var catalog = await extractor.ExtractSchemesAsync(catalogName, schemasToExtract, token).ConfigureAwaitFalse();

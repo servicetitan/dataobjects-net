@@ -472,7 +472,7 @@ namespace Xtensive.Core
       ArgumentNullException.ThrowIfNull(sqlLikePattern);
       var regexPattern = Regex.Replace(sqlLikePattern,
         @"[%_]|[^%_]+",
-        match => {
+        static match => {
           if (match.Value == "%") {
             return ".*";
           }

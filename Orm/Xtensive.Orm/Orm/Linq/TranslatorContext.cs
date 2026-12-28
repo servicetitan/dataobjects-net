@@ -81,7 +81,7 @@ namespace Xtensive.Orm.Linq
 
     public IReadOnlyList<string> GetMainQueryTags() =>
       Domain.TagsEnabled
-        ? applyParameters.Keys.OfType<TagProvider>().Select(p => p.Tag).ToList()
+        ? applyParameters.Keys.OfType<TagProvider>().Select(static p => p.Tag).ToList()
         : Array.Empty<string>();
 
     internal readonly struct TagsRestorer : IDisposable

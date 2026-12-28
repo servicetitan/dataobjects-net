@@ -1,4 +1,4 @@
-// Copyright (C) 2010-2020 Xtensive LLC.
+// Copyright (C) 2010-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Denis Krjuchkov
@@ -43,6 +43,8 @@ namespace Xtensive.Orm.Providers
         f |= ProviderFeatures.IncludedColumns;
       if (indexFeatures.Supports(IndexFeatures.SortOrder))
         f |= ProviderFeatures.KeyColumnSortOrder;
+      if (indexFeatures.Supports(IndexFeatures.UniqueNullTreatment))
+        f |= ProviderFeatures.UniqueNullTreatment;
       if (serverInfo.Sequence!=null)
         f |= ProviderFeatures.Sequences;
       else {
@@ -163,7 +165,7 @@ namespace Xtensive.Orm.Providers
         serverInfo.TemporaryTable,
         serverInfo.UniqueConstraint
       }
-        .Select(e => e==null ? int.MaxValue : e.MaxIdentifierLength)
+        .Select(static e => e==null ? int.MaxValue : e.MaxIdentifierLength)
         .Min();
 
       var supportedTypes = driver.TypeMappings.ReverseMappings.Values;

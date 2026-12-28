@@ -1,4 +1,4 @@
-// Copyright (C) 2007-2024 Xtensive LLC.
+// Copyright (C) 2007-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Dmitri Maximov
@@ -188,9 +188,9 @@ namespace Xtensive.Orm.Building.Builders
                 var allImplementors = @interface.AllImplementors
                   .Where(t => t.Hierarchy == grouping.Key && !t.IsAbstract);
                 var primaryIndexes = allImplementors
-                  .Select(t => (Index: t.Indexes.Single(static i => i.IsPrimary && !i.IsVirtual), Type: t))
+                  .Select(static t => (Index: t.Indexes.Single(static i => i.IsPrimary && !i.IsVirtual), Type: t))
                   .Select(p => untypedIndexes.Contains(p.Index)
-                    ? p.Type.Indexes.Single(i => i.IsPrimary && i.IsTyped)
+                    ? p.Type.Indexes.Single(static i => i.IsPrimary && i.IsTyped)
                     : p.Index)
                   .Select(i => BuildViewIndex(@interface, i));
                 underlyingIndex.UnderlyingIndexes.AddRange(primaryIndexes);
@@ -381,6 +381,7 @@ namespace Xtensive.Orm.Building.Builders
 
       result.Name = context.NameBuilder.BuildIndexName(typeInfo, result);
       result.Group = BuildColumnGroup(result);
+      ApplyNullsTreatment(result, indexDef);
       if (skipTypeId)
         untypedIndexes.Add(result);
 
@@ -785,7 +786,7 @@ namespace Xtensive.Orm.Building.Builders
     {
       var nameBuilder = context.NameBuilder;
       var valueColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-      foreach (var column in columns)  {
+      foreach (var column in columns) {
         if (valueColumns.Add(column.Name)) {
           yield return column;
         }
@@ -929,6 +930,15 @@ namespace Xtensive.Orm.Building.Builders
       foreach (var index in context.Model.RealIndexes.Where(static index => index.FilterExpression != null)) {
         PartialIndexFilterBuilder.BuildFilter(index);
       }
+    }
+
+    private void ApplyNullsTreatment(IndexInfo index, IndexDef indexDef)
+    {
+      index.AreNullsDistinct =
+        ((index.Attributes & (IndexAttributes.Virtual | IndexAttributes.Primary)) != 0
+          || !indexDef.AreNullsDistinct.HasValue)
+        ? null
+        : indexDef.AreNullsDistinct;
     }
 
     #endregion

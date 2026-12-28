@@ -241,7 +241,7 @@ namespace Xtensive.Orm.Providers
     /// <returns>Field mapping name.</returns>
     public string BuildMappingName(FieldInfo complexField, FieldInfo childField)
     {
-      Func<FieldInfo, string> getMappingName = f => f.MappingName ?? f.Name;
+      Func<FieldInfo, string> getMappingName = static f => f.MappingName ?? f.Name;
       var nameSource = complexField;
       while (nameSource.Parent != null)
         nameSource = nameSource.Parent;
@@ -370,7 +370,7 @@ namespace Xtensive.Orm.Providers
             keyFields.Add(field);
           }
           var indexNameSuffix = keyFields
-            .Select(f => f.Name)
+            .Select(static f => f.Name)
             .ToDelimitedString(String.Empty);
           if (keyFields.Count == 1 && keyFields.Single().IsEntity)
             result = index.DeclaringType != type

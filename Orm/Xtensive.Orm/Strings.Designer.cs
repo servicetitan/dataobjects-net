@@ -19,7 +19,7 @@ namespace Xtensive {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Strings {
@@ -3175,6 +3175,15 @@ namespace Xtensive {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Non-unique index can&apos;t declare AreNullDistinct as true or false.
+        /// </summary>
+        internal static string ExNonUniqueIndexCantDeclareNullDistinctAsTrueOrFalse {
+            get {
+                return ResourceManager.GetString("ExNonUniqueIndexCantDeclareNullDistinctAsTrueOrFalse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to There is no object with specified key..
         /// </summary>
         internal static string ExNoObjectWithSpecifiedKey {
@@ -4083,6 +4092,15 @@ namespace Xtensive {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Storage does not support Unique null treatment option. Use default setting..
+        /// </summary>
+        internal static string ExStorageDoesNotSupportUniqueNullTreatment {
+            get {
+                return ResourceManager.GetString("ExStorageDoesNotSupportUniqueNullTreatment", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Storage is not supported limitation of row count to delete..
         /// </summary>

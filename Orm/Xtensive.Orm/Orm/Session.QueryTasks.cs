@@ -75,7 +75,7 @@ namespace Xtensive.Orm
       }
 
       try {
-        Handler.ExecuteQueryTasks(internalQueryTasks.Where(t=>t.LifetimeToken.IsActive), allowPartialExecution);
+        Handler.ExecuteQueryTasks(internalQueryTasks.Where(static t=>t.LifetimeToken.IsActive), allowPartialExecution);
         return true;
       }
       finally {

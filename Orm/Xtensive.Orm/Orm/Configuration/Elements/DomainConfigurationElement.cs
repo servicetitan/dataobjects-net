@@ -1,4 +1,4 @@
-// Copyright (C) 2008-2024 Xtensive LLC.
+// Copyright (C) 2008-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Aleksey Gamzov
@@ -480,8 +480,9 @@ namespace Xtensive.Orm.Configuration.Elements
     }
 
     private static T ParseEnum<T>(string value)
+      where T : struct
     {
-      return (T) Enum.Parse(typeof (T), value, true);
+      return Enum.Parse<T>(value, true);
     }
   }
 }

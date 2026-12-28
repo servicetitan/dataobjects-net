@@ -1060,8 +1060,8 @@ namespace Xtensive.Orm.Linq
       if (expression is IPersistentExpression persistentExpression) {
         return persistentExpression
           .Fields
-          .Where(field => field.GetMemberType() == MemberType.Primitive)
-          .Select(e => (Expression) e)
+          .Where(static field => field.GetMemberType() == MemberType.Primitive)
+          .Select(static e => (Expression) e)
           .ToList();
       }
 
@@ -1191,7 +1191,7 @@ namespace Xtensive.Orm.Linq
       var keyTupleExpression = Expression.MakeMemberAccess(expression, WellKnownMembers.Key.Value);
 
       return keyFields
-        .Select(f => f.Type)
+        .Select(static f => f.Type)
         .Select((type, index) => {
           var resultType = type.ToNullable();
           var baseType = type.StripNullable();
@@ -1254,7 +1254,7 @@ namespace Xtensive.Orm.Linq
       if (State.AllowCalculableColumnCombine && dataSource is CalculateProvider calculateProvider && isInlined==calculateProvider.IsInlined) {
         columns = calculateProvider
           .CalculatedColumns
-          .Select(cc => new CalculatedColumnDescriptor(cc.Name, cc.Type, cc.Expression))
+          .Select(static cc => new CalculatedColumnDescriptor(cc.Name, cc.Type, cc.Expression))
           .ToArray(calculateProvider.CalculatedColumns.Length + 1);
         columns[^1] = descriptor;
         dataSource = calculateProvider.Source;
@@ -1812,7 +1812,7 @@ namespace Xtensive.Orm.Linq
         .Select(im => im.UnderlyingType.GetProperty(property.Name, BindingFlags.Instance | BindingFlags.Public))
         .Concat(implementors
           .Select(im => im.UnderlyingType.GetProperty($"{@interface.Name}.{property.Name}", BindingFlags.Instance | BindingFlags.NonPublic)))
-        .Where(f => f != null);
+        .Where(static f => f != null);
 
       return BuildExpression(ma, fields);
     }

@@ -69,7 +69,6 @@ namespace Xtensive.Orm.Tests.Linq
     [Mute]
     public void GroupBy2Test()
     {
-      Require.ProviderIsNot(StorageProvider.SqlServerCe);
       Require.ProviderIsNot(StorageProvider.Firebird);
       Require.ProviderIsNot(StorageProvider.MySql);
 
