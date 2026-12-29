@@ -1,4 +1,4 @@
-// Copyright (C) 2009-2022 Xtensive LLC.
+// Copyright (C) 2009-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Dmitri Maximov
@@ -12,7 +12,7 @@ namespace Xtensive.Orm.Providers
   /// Enumerates all the features supported by storage providers.
   /// </summary>
   [Flags]
-  public enum ProviderFeatures : long
+  public enum ProviderFeatures : ulong
   {
     None = 0,
     DdlBatches = 1L << 0,
@@ -72,7 +72,9 @@ namespace Xtensive.Orm.Providers
     DateTimeEmulation = 1L << 54,
     DateTimeOffsetEmulation = 1L << 55,
     TruncateTable = 1L << 56,
-    TableValuedParameters = 1L << 57,
+    UniqueNullTreatment = 1UL << 57,
+
+    TableValuedParameters = 1L << 62,
 
     // Feature groups
     Paging = Take | Skip,

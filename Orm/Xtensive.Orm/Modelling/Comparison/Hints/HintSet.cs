@@ -23,7 +23,7 @@ namespace Xtensive.Modelling.Comparison.Hints
     IHintSet
   {
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    private static Lazy<HintSet> cachedEmpty = new (() => {
+    private static Lazy<HintSet> cachedEmpty = new (static () => {
       return new HintSet(); // locked
     });
 

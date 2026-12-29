@@ -55,9 +55,9 @@ namespace Xtensive.Orm.Providers
     {
       Session.ExecuteInternalDelayedQueries(true);
 
-      var referenceToTarget = queryTask.ToEntities(header, Session, 0).Where(e=>!e.IsRemoved);
-      var removedReferences = Session.NonPairedReferencesRegistry.GetRemovedReferencesTo(target.State, association).Select(es=>es.Entity);
-      var addedReferences = Session.NonPairedReferencesRegistry.GetAddedReferenceTo(target.State, association).Select(es => es.Entity).Where(e=>!e.IsRemoved);
+      var referenceToTarget = queryTask.ToEntities(header, Session, 0).Where(static e=>!e.IsRemoved);
+      var removedReferences = Session.NonPairedReferencesRegistry.GetRemovedReferencesTo(target.State, association).Select(static es=>es.Entity);
+      var addedReferences = Session.NonPairedReferencesRegistry.GetAddedReferenceTo(target.State, association).Select(static es => es.Entity).Where(static e=>!e.IsRemoved);
       var exceptRemovedReferences = referenceToTarget.Except(removedReferences);
       var withNewReferences = exceptRemovedReferences.Concat(addedReferences);
       foreach (var entity in withNewReferences)
@@ -66,10 +66,10 @@ namespace Xtensive.Orm.Providers
 
     private static IEnumerable<ReferenceInfo> FindReferences(Entity owner, AssociationInfo association, bool reversed)
     {
-      Func<Entity, Entity, AssociationInfo, ReferenceInfo> referenceCtor = (o, t, a) => new ReferenceInfo(o, t, a);
+      Func<Entity, Entity, AssociationInfo, ReferenceInfo> referenceCtor = static (o, t, a) => new ReferenceInfo(o, t, a);
       if (reversed) {
         association = association.Reversed;
-        referenceCtor = (o, t, a) => new ReferenceInfo(t, o, a);
+        referenceCtor = static (o, t, a) => new ReferenceInfo(t, o, a);
       }
       switch (association.Multiplicity) {
         case Multiplicity.ZeroToOne:
@@ -107,7 +107,7 @@ namespace Xtensive.Orm.Providers
           provider = index.GetQuery()
             .Filter(QueryHelper.BuildFilterLambda(
               association.OwnerField.MappingInfo.Offset,
-              association.OwnerField.Columns.Select(c => c.ValueType).ToList(),
+              association.OwnerField.Columns.Select(static c => c.ValueType).ToList(),
               parameter))
             .Select(nonLazyColumnsSelector);
           break;

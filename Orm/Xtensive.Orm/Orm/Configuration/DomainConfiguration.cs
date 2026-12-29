@@ -1,13 +1,11 @@
-// Copyright (C) 2007-2024 Xtensive LLC.
+// Copyright (C) 2007-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Dmitri Maximov
 // Created:    2007.08.03
 
 using System;
-using System.Configuration;
 using System.Linq;
-using JetBrains.Annotations;
 using Microsoft.Extensions.Configuration;
 using Xtensive.Core;
 using Xtensive.Orm.Internals;
@@ -111,6 +109,11 @@ namespace Xtensive.Orm.Configuration
     public const TagsLocation DefaultTagLocation = TagsLocation.Default;
 
     /// <summary>
+    /// Default <see cref="UniqueNullTreatment"/>.
+    /// </summary>
+    public const UniqueNullTreatment DefaultUniqueNullTreatment = UniqueNullTreatment.Default;
+
+    /// <summary>
     /// Default <see cref="PreferTypeIdsAsQueryParameters"/> value: <see langword="true" />.
     /// </summary>
     public const bool DefaultPreferTypeIdsAsQueryParameters = true;
@@ -155,6 +158,7 @@ namespace Xtensive.Orm.Configuration
     private SchemaSyncExceptionFormat schemaSyncExceptionFormat = DefaultSchemaSyncExceptionFormat;
     private TagsLocation tagsLocation = DefaultTagLocation;
     private TaggingBehavior taggingBehavior = TaggingBehavior.Default;
+    private UniqueNullTreatment uniqueNullTreatment = DefaultUniqueNullTreatment;
 
     private bool? isMultidatabase;
     private bool? isMultischema;
@@ -502,7 +506,7 @@ namespace Xtensive.Orm.Configuration
     /// Gets or sets collation for all columns.
     /// If provider does not utilize collations this setting is ignored.
     /// <remarks>
-    /// Only 'sqlserver', 'sqlserverce' and 'sqlite' providers support this setting.
+    /// Only 'sqlserver' and 'sqlite' providers support this setting.
     /// For 'sqlite' provider the following non-standard collations are supported
     /// in addition to any user-provided collations:
     /// StringComparer_Ordinal, StringComparer_Ordinal_IgnoreCase,
@@ -652,6 +656,24 @@ namespace Xtensive.Orm.Configuration
 
 
     /// <summary>
+    /// Defines prefered way for secondary unique indexes to treat NULL values, if such option is supported by storage.
+    /// Otherwise, any value except for <see cref="UniqueNullTreatment.Unspecified"/> (default value) is ignored.
+    /// </summary>
+    /// <remarks>
+    /// The option correlates with SQL:2023 (ISO/IEC 9075:2023) item ID106; majority of supported providers
+    /// don't implement the standard regarding this option, apart from PostgreSQL 15 or newer.
+    /// </remarks>
+    public UniqueNullTreatment UniqueNullTreatment
+    {
+      get => uniqueNullTreatment;
+      set {
+        EnsureNotLocked();
+        uniqueNullTreatment = value;
+      }
+    }
+
+
+    /// <summary>
     /// Maximam number of filtering values in IN clause which are
     /// to be placed inside a resulted SQL command (as boolean predicate).
     /// Affects only <see cref="QueryableExtensionsEx.In{T}(T, T[])"/> group of methods with 
@@ -693,13 +715,13 @@ namespace Xtensive.Orm.Configuration
     private bool GetIsMultidatabase()
     {
       return !string.IsNullOrEmpty(DefaultDatabase)
-        || MappingRules.Any(rule => !string.IsNullOrEmpty(rule.Database));
+        || MappingRules.Any(static rule => !string.IsNullOrEmpty(rule.Database));
     }
 
     private bool GetIsMultischema()
     {
       return !string.IsNullOrEmpty(DefaultSchema)
-        || MappingRules.Any(rule => !string.IsNullOrEmpty(rule.Schema))
+        || MappingRules.Any(static rule => !string.IsNullOrEmpty(rule.Schema))
         || GetIsMultidatabase();
     }
 
@@ -812,7 +834,10 @@ namespace Xtensive.Orm.Configuration
       ShareQueryCacheOverNodes = configuration.ShareQueryCacheOverNodes;
       versioningConvention = configuration.VersioningConvention.Clone();
       preferTypeIdsAsQueryParameters = configuration.PreferTypeIdsAsQueryParameters;
+      tagsLocation = configuration.TagsLocation;
       maxNumberOfConditons = configuration.MaxNumberOfConditions;
+      tagsLocation = configuration.TagsLocation;
+      uniqueNullTreatment = configuration.UniqueNullTreatment;
       extensionConfigurations = configuration.ExtensionConfigurations.Clone();
     }
 

@@ -46,7 +46,7 @@ namespace Xtensive.Orm.Linq
       private static readonly MethodInfo[] FreetextMethods = typeof(Orm.Query).GetMethods().Where(m => m.Name == nameof(Orm.Query.FreeText)).ToArray();
       private static readonly (MethodInfo Method, Type[] ParameterTypes)[] containsTableMethods = typeof(Orm.Query).GetMethods()
           .Where(m => m.Name == nameof(Orm.Query.ContainsTable))
-          .Select(m => (Method: m, ParameterTypes: m.GetParameterTypes())).ToArray();
+          .Select(static m => (Method: m, ParameterTypes: m.GetParameterTypes())).ToArray();
 
       private static readonly MethodInfo[] SingleMethods = typeof(Orm.Query).GetMethods().Where(m => m.Name == nameof(Orm.Query.Single) && m.IsGenericMethod).ToArray();
       private static readonly MethodInfo[] SingleOrDefaultMethods = typeof(Orm.Query).GetMethods().Where(m => m.Name == nameof(Orm.Query.SingleOrDefault) && m.IsGenericMethod).ToArray();
@@ -55,52 +55,52 @@ namespace Xtensive.Orm.Linq
       internal static readonly GenericMethodDefinitionHandle AllHandle = new(All);
 
       public static readonly MethodInfo FreeTextString = FreetextMethods
-          .Single(ft => ft.GetParameters().Length == 1 && ft.GetParameterTypes()[0] == WellKnownTypes.String);
+          .Single(static ft => ft.GetParameters().Length == 1 && ft.GetParameterTypes()[0] == WellKnownTypes.String);
       internal static readonly GenericMethodDefinitionHandle FreeTextStringHandle = new(FreeTextString);
 
       public static readonly MethodInfo FreeTextStringTopNByRank = FreetextMethods
-          .Single(ft => ft.GetParameters().Length == 2 && ft.GetParameterTypes()[0] == WellKnownTypes.String && ft.GetParameterTypes()[1] == WellKnownTypes.Int32);
+          .Single(static ft => ft.GetParameters().Length == 2 && ft.GetParameterTypes()[0] == WellKnownTypes.String && ft.GetParameterTypes()[1] == WellKnownTypes.Int32);
       internal static readonly GenericMethodDefinitionHandle FreeTextStringTopNByRankHandle = new(FreeTextStringTopNByRank);
 
       public static readonly MethodInfo FreeTextExpression = FreetextMethods
-          .Single(ft => ft.GetParameters().Length == 1 && ft.GetParameterTypes()[0] == typeof(Expression<Func<string>>));
+          .Single(static ft => ft.GetParameters().Length == 1 && ft.GetParameterTypes()[0] == typeof(Expression<Func<string>>));
       internal static readonly GenericMethodDefinitionHandle FreeTextExpressionHandle = new(FreeTextExpression);
 
       public static readonly MethodInfo FreeTextExpressionTopNByRank = FreetextMethods
-          .Single(ft => ft.GetParameters().Length == 2 && ft.GetParameterTypes()[0] == typeof(Expression<Func<string>>) && ft.GetParameterTypes()[1] == WellKnownTypes.Int32);
+          .Single(static ft => ft.GetParameters().Length == 2 && ft.GetParameterTypes()[0] == typeof(Expression<Func<string>>) && ft.GetParameterTypes()[1] == WellKnownTypes.Int32);
       internal static readonly GenericMethodDefinitionHandle FreeTextExpressionTopNByRankHandle = new(FreeTextExpressionTopNByRank);
 
       public static readonly MethodInfo ContainsTableExpr = containsTableMethods
-          .Single(g => g.ParameterTypes.Length == 1 && g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>)).Method;
+          .Single(static g => g.ParameterTypes.Length == 1 && g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>)).Method;
       internal static readonly GenericMethodDefinitionHandle ContainsTableExprHandle = new(ContainsTableExpr);
 
       public static readonly MethodInfo ContainsTableExprWithColumns = containsTableMethods
-          .Single(g => g.ParameterTypes.Length == 2 &&
+          .Single(static g => g.ParameterTypes.Length == 2 &&
                        g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>) &&
                        g.ParameterTypes[1].IsArray).Method;
       internal static readonly GenericMethodDefinitionHandle ContainsTableExprWithColumnsHandle = new(ContainsTableExprWithColumns);
 
       public static readonly MethodInfo ContainsTableExprTopNByRank = containsTableMethods
-          .Single(g => g.ParameterTypes.Length == 2 && g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>) && g.ParameterTypes[1] == WellKnownTypes.Int32).Method;
+          .Single(static g => g.ParameterTypes.Length == 2 && g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>) && g.ParameterTypes[1] == WellKnownTypes.Int32).Method;
       internal static readonly GenericMethodDefinitionHandle ContainsTableExprTopNByRankHandle = new(ContainsTableExprTopNByRank);
 
       public static readonly MethodInfo ContainsTableExprWithColumnsTopNByRank = containsTableMethods
-          .Single(g => g.ParameterTypes.Length == 3 &&
+          .Single(static g => g.ParameterTypes.Length == 3 &&
                        g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>) &&
                        g.ParameterTypes[1].IsArray &&
                        g.ParameterTypes[2] == WellKnownTypes.Int32).Method;
       internal static readonly GenericMethodDefinitionHandle ContainsTableExprWithColumnsTopNByRankHandle = new(ContainsTableExprWithColumnsTopNByRank);
 
-      public static readonly MethodInfo SingleKey = SingleMethods.Single(ft => ft.GetParameterTypes()[0] == typeof(Orm.Key));
+      public static readonly MethodInfo SingleKey = SingleMethods.Single(static ft => ft.GetParameterTypes()[0] == typeof(Orm.Key));
       internal static readonly GenericMethodDefinitionHandle SingleKeyHandle = new(SingleKey);
 
-      public static readonly MethodInfo SingleArray = SingleMethods.Single(ft => ft.GetParameterTypes()[0] == WellKnownTypes.ObjectArray);
+      public static readonly MethodInfo SingleArray = SingleMethods.Single(static ft => ft.GetParameterTypes()[0] == WellKnownTypes.ObjectArray);
       internal static readonly GenericMethodDefinitionHandle SingleArrayHandle = new(SingleArray);
 
-      public static readonly MethodInfo SingleOrDefaultKey = SingleOrDefaultMethods.Single(ft => ft.GetParameterTypes()[0] == typeof(Orm.Key));
+      public static readonly MethodInfo SingleOrDefaultKey = SingleOrDefaultMethods.Single(static ft => ft.GetParameterTypes()[0] == typeof(Orm.Key));
       internal static readonly GenericMethodDefinitionHandle SingleOrDefaultKeyHandle = new(SingleOrDefaultKey);
 
-      public static readonly MethodInfo SingleOrDefaultArray = SingleOrDefaultMethods.Single(ft => ft.GetParameterTypes()[0] == WellKnownTypes.ObjectArray);
+      public static readonly MethodInfo SingleOrDefaultArray = SingleOrDefaultMethods.Single(static ft => ft.GetParameterTypes()[0] == WellKnownTypes.ObjectArray);
       internal static readonly GenericMethodDefinitionHandle SingleOrDefaultArrayHandle = new(SingleOrDefaultArray);
     }
 
@@ -109,7 +109,7 @@ namespace Xtensive.Orm.Linq
       private static readonly MethodInfo[] FreetextMethods = typeof(Orm.QueryEndpoint).GetMethods().Where(m => m.Name == nameof(Orm.QueryEndpoint.FreeText)).ToArray();
       private static readonly (MethodInfo Method, Type[] ParameterTypes)[] containsTableMethods = typeof(Orm.QueryEndpoint).GetMethods()
           .Where(m => m.Name == nameof(Orm.QueryEndpoint.ContainsTable))
-          .Select(m => (Method: m, ParameterTypes: m.GetParameterTypes())).ToArray();
+          .Select(static m => (Method: m, ParameterTypes: m.GetParameterTypes())).ToArray();
 
       private static readonly MethodInfo[] SingleMethods = typeof(Orm.QueryEndpoint).GetMethods().Where(m => m.Name == nameof(Orm.QueryEndpoint.Single) && m.IsGenericMethod).ToArray();
       private static readonly MethodInfo[] SingleOrDefaultMethods = typeof(Orm.QueryEndpoint).GetMethods().Where(m => m.Name == nameof(Orm.QueryEndpoint.SingleOrDefault) && m.IsGenericMethod).ToArray();
@@ -118,52 +118,52 @@ namespace Xtensive.Orm.Linq
       internal static readonly GenericMethodDefinitionHandle AllHandle = new(All);
 
       public static readonly MethodInfo FreeTextString = FreetextMethods
-          .Single(ft => ft.GetParameters().Length == 1 && ft.GetParameterTypes()[0] == WellKnownTypes.String);
+          .Single(static ft => ft.GetParameters().Length == 1 && ft.GetParameterTypes()[0] == WellKnownTypes.String);
       internal static readonly GenericMethodDefinitionHandle FreeTextStringHandle = new(FreeTextString);
 
       public static readonly MethodInfo FreeTextStringTopNByRank = FreetextMethods
-          .Single(ft => ft.GetParameters().Length == 2 && ft.GetParameterTypes()[0] == WellKnownTypes.String && ft.GetParameterTypes()[1] == WellKnownTypes.Int32);
+          .Single(static ft => ft.GetParameters().Length == 2 && ft.GetParameterTypes()[0] == WellKnownTypes.String && ft.GetParameterTypes()[1] == WellKnownTypes.Int32);
       internal static readonly GenericMethodDefinitionHandle FreeTextStringTopNByRankHandle = new(FreeTextStringTopNByRank);
 
       public static readonly MethodInfo FreeTextExpression = FreetextMethods
-          .Single(ft => ft.GetParameters().Length == 1 && ft.GetParameterTypes()[0] == typeof(Expression<Func<string>>));
+          .Single(static ft => ft.GetParameters().Length == 1 && ft.GetParameterTypes()[0] == typeof(Expression<Func<string>>));
       internal static readonly GenericMethodDefinitionHandle FreeTextExpressionHandle = new(FreeTextExpression);
 
       public static readonly MethodInfo FreeTextExpressionTopNByRank = FreetextMethods
-          .Single(ft => ft.GetParameters().Length == 2 && ft.GetParameterTypes()[0] == typeof(Expression<Func<string>>) && ft.GetParameterTypes()[1] == WellKnownTypes.Int32);
+          .Single(static ft => ft.GetParameters().Length == 2 && ft.GetParameterTypes()[0] == typeof(Expression<Func<string>>) && ft.GetParameterTypes()[1] == WellKnownTypes.Int32);
       internal static readonly GenericMethodDefinitionHandle FreeTextExpressionTopNByRankHandle = new(FreeTextExpressionTopNByRank);
 
       public static readonly MethodInfo ContainsTableExpr = containsTableMethods
-          .Single(g => g.ParameterTypes.Length == 1 && g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>)).Method;
+          .Single(static g => g.ParameterTypes.Length == 1 && g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>)).Method;
       internal static readonly GenericMethodDefinitionHandle ContainsTableExprHandle = new(ContainsTableExpr);
 
       public static readonly MethodInfo ContainsTableExprWithColumns = containsTableMethods
-          .Single(g => g.ParameterTypes.Length == 2 &&
+          .Single(static g => g.ParameterTypes.Length == 2 &&
                        g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>) &&
                        g.ParameterTypes[1].IsArray).Method;
       internal static readonly GenericMethodDefinitionHandle ContainsTableExprWithColumnsHandle = new(ContainsTableExprWithColumns);
 
       public static readonly MethodInfo ContainsTableExprTopNByRank = containsTableMethods
-          .Single(g => g.ParameterTypes.Length == 2 && g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>) && g.ParameterTypes[1] == WellKnownTypes.Int32).Method;
+          .Single(static g => g.ParameterTypes.Length == 2 && g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>) && g.ParameterTypes[1] == WellKnownTypes.Int32).Method;
       internal static readonly GenericMethodDefinitionHandle ContainsTableExprTopNByRankHandle = new(ContainsTableExprTopNByRank);
 
       public static readonly MethodInfo ContainsTableExprWithColumnsTopNByRank = containsTableMethods
-          .Single(g => g.ParameterTypes.Length == 3 &&
+          .Single(static g => g.ParameterTypes.Length == 3 &&
                        g.ParameterTypes[0] == typeof(Expression<Func<ConditionEndpoint, IOperand>>) &&
                        g.ParameterTypes[1].IsArray &&
                        g.ParameterTypes[2] == WellKnownTypes.Int32).Method;
       internal static readonly GenericMethodDefinitionHandle ContainsTableExprWithColumnsTopNByRankHandle = new(ContainsTableExprWithColumnsTopNByRank);
 
-      public static readonly MethodInfo SingleKey = SingleMethods.Single(ft => ft.GetParameterTypes()[0] == typeof(Orm.Key));
+      public static readonly MethodInfo SingleKey = SingleMethods.Single(static ft => ft.GetParameterTypes()[0] == typeof(Orm.Key));
       internal static readonly GenericMethodDefinitionHandle SingleKeyHandle = new(SingleKey);
 
-      public static readonly MethodInfo SingleArray = SingleMethods.Single(ft => ft.GetParameterTypes()[0] == WellKnownTypes.ObjectArray);
+      public static readonly MethodInfo SingleArray = SingleMethods.Single(static ft => ft.GetParameterTypes()[0] == WellKnownTypes.ObjectArray);
       internal static readonly GenericMethodDefinitionHandle SingleArrayHandle = new(SingleArray);
 
-      public static readonly MethodInfo SingleOrDefaultKey = SingleOrDefaultMethods.Single(ft => ft.GetParameterTypes()[0] == typeof(Orm.Key));
+      public static readonly MethodInfo SingleOrDefaultKey = SingleOrDefaultMethods.Single(static ft => ft.GetParameterTypes()[0] == typeof(Orm.Key));
       internal static readonly GenericMethodDefinitionHandle SingleOrDefaultKeyHandle = new(SingleOrDefaultKey);
 
-      public static readonly MethodInfo SingleOrDefaultArray = SingleOrDefaultMethods.Single(ft => ft.GetParameterTypes()[0] == WellKnownTypes.ObjectArray);
+      public static readonly MethodInfo SingleOrDefaultArray = SingleOrDefaultMethods.Single(static ft => ft.GetParameterTypes()[0] == WellKnownTypes.ObjectArray);
       internal static readonly GenericMethodDefinitionHandle SingleOrDefaultArrayHandle = new(SingleOrDefaultArray);
 
       public static readonly MethodInfo Items = typeof(Orm.QueryEndpoint).GetMethod(nameof(Orm.QueryEndpoint.Items));
@@ -225,28 +225,28 @@ namespace Xtensive.Orm.Linq
     public static class Enumerable
     {
       // Enumerable
-      public static readonly MethodInfo Select = WellKnownTypes.Enumerable.GetMethods().First(m => m.Name == nameof(System.Linq.Enumerable.Select));
+      public static readonly MethodInfo Select = WellKnownTypes.Enumerable.GetMethods().First(static m => m.Name == nameof(System.Linq.Enumerable.Select));
 
       public static readonly MethodInfo First = WellKnownTypes.Enumerable
           .GetMethods(BindingFlags.Static | BindingFlags.Public)
-          .First(m => m.Name == nameof(System.Linq.Enumerable.First) && m.GetParameters().Length == 1);
+          .First(static m => m.Name == nameof(System.Linq.Enumerable.First) && m.GetParameters().Length == 1);
 
       public static readonly MethodInfo FirstOrDefault = WellKnownTypes.Enumerable
           .GetMethods(BindingFlags.Static | BindingFlags.Public)
-          .First(m => m.Name == nameof(System.Linq.Enumerable.FirstOrDefault) && m.GetParameters().Length == 1);
+          .First(static m => m.Name == nameof(System.Linq.Enumerable.FirstOrDefault) && m.GetParameters().Length == 1);
 
       public static readonly MethodInfo Single = WellKnownTypes.Enumerable
           .GetMethods(BindingFlags.Static | BindingFlags.Public)
-          .First(m => m.Name == nameof(System.Linq.Enumerable.Single) && m.GetParameters().Length == 1);
+          .First(static m => m.Name == nameof(System.Linq.Enumerable.Single) && m.GetParameters().Length == 1);
 
       public static readonly MethodInfo SingleOrDefault = WellKnownTypes.Enumerable
           .GetMethods(BindingFlags.Static | BindingFlags.Public)
-          .First(m => m.Name == nameof(System.Linq.Enumerable.SingleOrDefault) && m.GetParameters().Length == 1);
+          .First(static m => m.Name == nameof(System.Linq.Enumerable.SingleOrDefault) && m.GetParameters().Length == 1);
 
       public static readonly Type OfTuple = WellKnownInterfaces.EnumerableOfT.CachedMakeGenericType(typeof(Xtensive.Tuples.Tuple));
-      public static readonly MethodInfo DefaultIfEmpty = WellKnownTypes.Enumerable.GetMethods().First(m => m.Name == nameof(System.Linq.Enumerable.DefaultIfEmpty));
-      public static readonly GenericMethodDefinitionHandle DefaultIfEmptyHandle = new(typeof(System.Linq.Enumerable).GetMethods().First(m => m.Name == nameof(System.Linq.Enumerable.DefaultIfEmpty)));
+      public static readonly MethodInfo DefaultIfEmpty = WellKnownTypes.Enumerable.GetMethods().First(static m => m.Name == nameof(System.Linq.Enumerable.DefaultIfEmpty));
       public static readonly MethodInfo Contains = GetMethod(WellKnownTypes.Enumerable, nameof(System.Linq.Enumerable.Contains), 1, 2);
+      public static readonly GenericMethodDefinitionHandle DefaultIfEmptyHandle = new(typeof(System.Linq.Enumerable).GetMethods().First(m => m.Name == nameof(System.Linq.Enumerable.DefaultIfEmpty)));
       public static readonly MethodInfo Cast = GetMethod(WellKnownTypes.Enumerable, nameof(System.Linq.Enumerable.Cast), 1, 1);
     }
 
@@ -271,12 +271,12 @@ namespace Xtensive.Orm.Linq
 
     // Record
     public static readonly MethodInfo RecordKey = typeof(Record).GetMethods()
-        .Single(methodInfo => methodInfo.Name == nameof(Record.GetKey) && methodInfo.GetParameters().Length == 1);
+        .Single(static methodInfo => methodInfo.Name == "GetKey" && methodInfo.GetParameters().Length == 1);
 
     // Structure
     public static readonly MethodInfo CreateStructure = typeof(Internals.Activator)
         .GetMethods(BindingFlags.Static | BindingFlags.Public)
-        .Single(methodInfo =>
+        .Single(static methodInfo =>
           methodInfo.Name == "CreateStructure"
           && methodInfo.GetParameters().Length == 3
           && methodInfo.GetParameters()[0].ParameterType == typeof(Session));
@@ -284,7 +284,7 @@ namespace Xtensive.Orm.Linq
     // EntitySet
     public static readonly MethodInfo CreateEntitySet = typeof(Internals.Activator)
         .GetMethods(BindingFlags.Static | BindingFlags.Public)
-        .Single(methodInfo =>
+        .Single(static methodInfo =>
           methodInfo.Name == "CreateEntitySet"
           && methodInfo.GetParameters().Length == 2);
 

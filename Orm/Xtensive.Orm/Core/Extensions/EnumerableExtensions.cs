@@ -147,7 +147,7 @@ namespace Xtensive.Core
     {
       if (items==null)
         return 0;
-      return items.Aggregate(0, (previousValue, item) => previousValue ^ item.GetHashCode());
+      return items.Aggregate(0, static (previousValue, item) => previousValue ^ item.GetHashCode());
     }
 
     /// <summary>
@@ -574,7 +574,7 @@ namespace Xtensive.Core
       ArgumentNullException.ThrowIfNull(edgeTester);
 
       var graph = new Graph<Node<TValue>, Edge>();
-      graph.Nodes.AddRange(values.Select(p => new Node<TValue>(p)));
+      graph.Nodes.AddRange(values.Select(static p => new Node<TValue>(p)));
       foreach (var left in graph.Nodes)
         foreach (var right in graph.Nodes)
           if (edgeTester.Invoke(left.Value, right.Value))

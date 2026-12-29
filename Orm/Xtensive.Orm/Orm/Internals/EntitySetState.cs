@@ -369,7 +369,7 @@ namespace Xtensive.Orm.Internals
       previousState = new(IsLoaded, TotalItemCount, addedKeys.ToArray(), removedKeys.ToArray());
 
     private void InitializeFetchedKeys()
-      => FetchedKeys = new LruCache<Key, Key>(WellKnown.EntitySetCacheSize, cachedKey => cachedKey);
+      => FetchedKeys = new LruCache<Key, Key>(WellKnown.EntitySetCacheSize, static cachedKey => cachedKey);
 
     private void InitializeDifferenceCollections()
     {

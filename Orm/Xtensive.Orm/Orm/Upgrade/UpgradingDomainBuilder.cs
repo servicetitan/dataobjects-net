@@ -353,11 +353,11 @@ namespace Xtensive.Orm.Upgrade
       };
 
       var modules = configuration.Types.Modules
-        .Select(type => new ServiceRegistration(typeof (IModule), type, false));
+        .Select(static type => new ServiceRegistration(typeof (IModule), type, false));
       var handlers = configuration.Types.UpgradeHandlers
-        .Select(type => new ServiceRegistration(typeof (IUpgradeHandler), type, false));
+        .Select(static type => new ServiceRegistration(typeof (IUpgradeHandler), type, false));
       var ftCatalogResolvers = configuration.Types.FullTextCatalogResolvers
-        .Select(type => new ServiceRegistration(typeof (IFullTextCatalogNameBuilder), type, false));
+        .Select(static type => new ServiceRegistration(typeof (IFullTextCatalogNameBuilder), type, false));
 
       var registrations = standardRegistrations.Concat(modules).Concat(handlers).Concat(ftCatalogResolvers);
       var serviceContainer = new ServiceContainer(registrations);
@@ -394,10 +394,10 @@ namespace Xtensive.Orm.Upgrade
       }
 
       // Adding default handlers
-      var assembliesWithUserHandlers = handlers.Select(pair => pair.Key);
+      var assembliesWithUserHandlers = handlers.Select(static pair => pair.Key);
       var assembliesWithoutUserHandler = 
         serviceAccessor.Configuration.Types.PersistentTypes
-          .Select(type => type.Assembly)
+          .Select(static type => type.Assembly)
           .Distinct()
           .Except(assembliesWithUserHandlers);
 
@@ -408,11 +408,11 @@ namespace Xtensive.Orm.Upgrade
 
       // Building a list of handlers sorted by dependencies of their assemblies
       var dependencies = handlers.Keys.ToDictionary(
-        assembly => assembly,
-        assembly => assembly.GetReferencedAssemblies().Select(assemblyName => assemblyName.ToString()).ToHashSet());
+        static assembly => assembly,
+        static assembly => assembly.GetReferencedAssemblies().Select(assemblyName => assemblyName.ToString()).ToHashSet());
       var sortedHandlers = handlers
         .SortTopologically((a0, a1) => dependencies[a1.Key].Contains(a0.Key.GetName().ToString()))
-        .Select(pair => pair.Value);
+        .Select(static pair => pair.Value);
 
       // Storing the result
       serviceAccessor.UpgradeHandlers = new ReadOnlyDictionary<Assembly, IUpgradeHandler>(handlers);

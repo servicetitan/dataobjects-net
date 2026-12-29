@@ -1,4 +1,4 @@
-// Copyright (C) 2003-2025 Xtensive LLC.
+// Copyright (C) 2003-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 
@@ -6,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using Xtensive.Core;
 using Xtensive.Reflection;
@@ -701,9 +700,9 @@ namespace Xtensive.Sql.Compiler
     public virtual void Translate(SqlCompilerContext context, SqlCreateIndex node, CreateIndexSection section)
     {
       var output = context.Output;
+      var index = node.Index;
       switch (section) {
         case CreateIndexSection.Entry:
-          var index = node.Index;
           if (index.IsFullText) {
             _ = output.Append("CREATE FULLTEXT INDEX ON ");
             Translate(context, index.DataTable);
@@ -742,11 +741,13 @@ namespace Xtensive.Sql.Compiler
         case CreateIndexSection.NonkeyColumnsExit:
           _ = output.AppendClosingPunctuation(")");
           break;
+        case CreateIndexSection.NullsTreatment:
+          Translate(output, index.NullTreatment);
+          break;
         case CreateIndexSection.Where:
           _ = output.Append("WHERE");
           break;
         case CreateIndexSection.Exit:
-          index = node.Index;
           if (index.FillFactor.HasValue) {
             _ = output.Append($"WITH (FILLFACTOR = {index.FillFactor.Value})");
           }
@@ -1478,6 +1479,7 @@ namespace Xtensive.Sql.Compiler
     {
       var output = context.Output;
       var literalType = literalValue.GetType();
+      // technically, each if would be faster, but TypeCodes variant is more stable in random access
       switch (Type.GetTypeCode(literalType)) {
         case TypeCode.Char:
         case TypeCode.String:
@@ -1504,22 +1506,29 @@ namespace Xtensive.Sql.Compiler
           _ = output.Append(Convert.ToString(literalValue, IntegerNumberFormat));
           return;
       }
-      switch (literalValue) {
-        case TimeSpan timeSpan:
-          _ = output.Append(SqlHelper.TimeSpanToString(timeSpan, TimeSpanFormatString));
-          break;
-        case Guid:
-        case byte[]:
-          throw new NotSupportedException(string.Format(Strings.ExTranslationOfLiteralOfTypeXIsNotSupported, literalType.GetShortName()));
-        case DateOnly dateOnly:
-          _ = output.Append(dateOnly.ToString(DateOnlyFormatString, DateTimeFormat));
-          break;
-        case TimeOnly timeOnly:
-          _ = output.Append(timeOnly.ToString(TimeOnlyFormatString, DateTimeFormat));
-          break;
-        default:
-          _ = output.Append(literalValue.ToString());
-          break;
+
+      // The pattern obj.GetType() == typeof (XType); is extremely optimized;
+      // Getting obj.GetType() into a variable makes it worse,
+      // as well as caching typeof(XType) into a variable. :-)
+      // Old-school dirty style is intentional,
+      // no modern variants like switch or if(obj is XType val) are allowed - they are dead-slow.
+      if (literalValue.GetType() == typeof(TimeSpan)) {
+        _ = output.Append(SqlHelper.TimeSpanToString((TimeSpan) literalValue, TimeSpanFormatString));
+      }
+      else if (literalValue.GetType() == typeof(DateOnly)) {
+        _ = output.Append(((DateOnly)literalValue).ToString(DateOnlyFormatString, DateTimeFormat));
+      }
+      else if (literalValue.GetType() == typeof(TimeOnly)) {
+        _ = output.Append(((TimeOnly)literalValue).ToString(TimeOnlyFormatString, DateTimeFormat));
+      }
+      else if (literalValue.GetType() == typeof(byte[])) {
+        throw new NotSupportedException(string.Format(Strings.ExTranslationOfLiteralOfTypeXIsNotSupported, literalType.GetShortName()));
+      }
+      else if (literalValue.GetType() == typeof(Guid)) {
+        throw new NotSupportedException(string.Format(Strings.ExTranslationOfLiteralOfTypeXIsNotSupported, literalType.GetShortName()));
+      }
+      else {
+        _ = output.Append(literalValue.ToString());
       }
     }
 
@@ -2353,6 +2362,11 @@ namespace Xtensive.Sql.Compiler
       return string.Empty;
     }
 
+    public virtual void Translate(IOutput output, UniqueNullTreatment nullValuesTreatment)
+    {
+      if (nullValuesTreatment != UniqueNullTreatment.Unspecified)
+        throw new NotSupportedException(Strings.ExStorageDoesNotSupportUniqueNullTreatment);
+    }
     #endregion
 
     #region Other types that can be written directly to output
@@ -2603,13 +2617,7 @@ namespace Xtensive.Sql.Compiler
                   else
                     _ = output.Append(RowItemDelimiter);
 
-                  var t = Type.GetTypeCode(v.GetType());
-                  if (t is TypeCode.String or TypeCode.Char) {
-                    TranslateString(output, v);
-                  }
-                  else {
-                    _ = output.Append(v);
-                  }
+                  _ = output.Append(v);
                 }
                 _ = output.Append(")");
                 if (!string.IsNullOrEmpty(p.Filegroup)) {
@@ -2625,16 +2633,9 @@ namespace Xtensive.Sql.Compiler
                   _ = output.Append(ColumnDelimiter);
                 _ = output.Append(" PARTITION ");
                 TranslateIdentifier(output, p.DbName);
-                _ = output.Append(" VALUES LESS THAN (");
-
-                var t = Type.GetTypeCode(p.Boundary.GetType());
-                if (t is TypeCode.String or TypeCode.Char) {
-                  TranslateString(output, p.Boundary);
-                }
-                else {
-                  _ = output.Append(p.Boundary);
-                }
-                _ = output.Append(")");
+                _ = output.Append(" VALUES LESS THAN (")
+                  .Append(p.Boundary)
+                  .Append(")");
 
                 if (!string.IsNullOrEmpty(p.Filegroup)) {
                   _ = output.Append(" TABLESPACE " + p.Filegroup);

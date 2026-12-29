@@ -44,10 +44,10 @@ namespace Xtensive.Orm
       ArgumentNullException.ThrowIfNull(source);
       ArgumentNullException.ThrowIfNull(tag);
 
-      var providerType = source.Provider.GetType();
-      if (providerType != WellKnownOrmTypes.QueryProvider) {
+      // the check is faster, like 100x faster than cached type, the less overhead - the better
+      if (source.Provider.GetType() != typeof(Orm.Linq.QueryProvider)) {
         var errorMessage = Strings.ExTagDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, providerType));
+        throw new NotSupportedException(string.Format(errorMessage, source.Provider.GetType()));
       }
 
       var expression = Expression.Call(Traits<TSource>.ExtensionTagMethodInfo, source.Expression, Expression.Constant(tag));
@@ -67,10 +67,10 @@ namespace Xtensive.Orm
       ArgumentNullException.ThrowIfNull(source);
       ArgumentNullException.ThrowIfNull(tag);
 
-      var providerType = source.Provider.GetType();
-      if (providerType != WellKnownOrmTypes.QueryProvider) {
+      // the check is faster, like 100x faster than cached type, the less overhead - the better
+      if (source.Provider.GetType() != typeof(Orm.Linq.QueryProvider)) {
         var errorMessage = Strings.ExTagDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, providerType));
+        throw new NotSupportedException(string.Format(errorMessage, source.Provider.GetType()));
       }
 
       var genericMethod = WellKnownMembers.Queryable.ExtensionTag.CachedMakeGenericMethod(source.ElementType);
@@ -164,10 +164,10 @@ namespace Xtensive.Orm
       ArgumentNullException.ThrowIfNull(source);
       ArgumentNullException.ThrowIfNull(count);
 
-      var providerType = source.Provider.GetType();
-      if (providerType != WellKnownOrmTypes.QueryProvider) {
+      // the check is faster, like 100x faster than cached type, the less overhead - the better
+      if (source.Provider.GetType() != typeof(Orm.Linq.QueryProvider)) {
         var errorMessage = Strings.ExTakeDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, providerType));
+        throw new NotSupportedException(string.Format(errorMessage, source.Provider.GetType()));
       }
 
       var expression = Expression.Call(TakeTraits<TSource>.Method, source.Expression, count);
@@ -192,10 +192,10 @@ namespace Xtensive.Orm
       ArgumentNullException.ThrowIfNull(source);
       ArgumentNullException.ThrowIfNull(count);
 
-      var providerType = source.Provider.GetType();
-      if (providerType != WellKnownOrmTypes.QueryProvider) {
+      // the check is faster, like 100x faster than cached type, the less overhead - the better
+      if (source.Provider.GetType() != typeof(Orm.Linq.QueryProvider)) {
         var errorMessage = Strings.ExSkipDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, providerType));
+        throw new NotSupportedException(string.Format(errorMessage, source.Provider.GetType()));
       }
 
       var expression = Expression.Call(SkipTraits<TSource>.Method, source.Expression, count);
@@ -220,10 +220,10 @@ namespace Xtensive.Orm
       ArgumentNullException.ThrowIfNull(source);
       ArgumentNullException.ThrowIfNull(index);
 
-      var providerType = source.Provider.GetType();
-      if (providerType != WellKnownOrmTypes.QueryProvider) {
+      // the check is faster, like 100x faster than cached type, the less overhead - the better
+      if (source.Provider.GetType() != typeof(Orm.Linq.QueryProvider)) {
         var errorMessage = Strings.ExElementAtDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, providerType));
+        throw new NotSupportedException(string.Format(errorMessage, source.Provider.GetType()));
       }
 
       var expression = Expression.Call(ElementAtTraits<TSource>.Method, source.Expression, index);
@@ -248,10 +248,10 @@ namespace Xtensive.Orm
       ArgumentNullException.ThrowIfNull(source);
       ArgumentNullException.ThrowIfNull(index);
 
-      var providerType = source.Provider.GetType();
-      if (providerType != WellKnownOrmTypes.QueryProvider) {
+      // the check is faster, like 100x faster than cached type, the less overhead - the better
+      if (source.Provider.GetType() != typeof(Orm.Linq.QueryProvider)) {
         var errorMessage = Strings.ExElementAtOrDefaultDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, providerType));
+        throw new NotSupportedException(string.Format(errorMessage, source.Provider.GetType()));
       }
 
       var expression = Expression.Call(ElementAtOrDefaultTraits<TSource>.Method, source.Expression, index);
@@ -275,10 +275,10 @@ namespace Xtensive.Orm
     {
       ArgumentNullException.ThrowIfNull(source);
 
-      var providerType = source.Provider.GetType();
-      if (providerType!=WellKnownOrmTypes.QueryProvider) {
+      // the check is faster, like 100x faster than cached type, the less overhead - the better
+      if (source.Provider.GetType() != typeof(Orm.Linq.QueryProvider)) {
         var errorMessage = Strings.ExLockDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, providerType));
+        throw new NotSupportedException(string.Format(errorMessage, source.Provider.GetType()));
       }
 
       var expression = Expression.Call(LockTraits<TSource>.Method, source.Expression, Expression.Constant(lockMode), Expression.Constant(lockBehavior));
@@ -361,7 +361,7 @@ namespace Xtensive.Orm
       var outerProviderType = outer.Provider.GetType();
       if (outerProviderType != WellKnownOrmTypes.QueryProvider) {
         var errorMessage = Strings.ExLeftJoinDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, outerProviderType));
+        throw new NotSupportedException(string.Format(errorMessage, outer.Provider.GetType()));
       }
 
       var genericMethod = WellKnownMembers.Queryable.ExtensionLeftJoin.MakeGenericMethod(new[] { typeof(TOuter), typeof(TInner), typeof(TKey), typeof(TResult) });
@@ -397,10 +397,10 @@ namespace Xtensive.Orm
       ArgumentNullException.ThrowIfNull(innerKeySelector);
       ArgumentNullException.ThrowIfNull(resultSelector);
 
-      var outerProviderType = outer.Provider.GetType();
-      if (outerProviderType != WellKnownOrmTypes.QueryProvider) {
+      // the check is faster, like 100x faster than cached type, the less overhead - the better
+      if (outer.Provider.GetType() != typeof(Orm.Linq.QueryProvider)) {
         var errorMessage = Strings.ExLeftJoinDoesNotSupportQueryProviderOfTypeX;
-        throw new NotSupportedException(string.Format(errorMessage, outerProviderType));
+        throw new NotSupportedException(string.Format(errorMessage, outer.Provider.GetType()));
       }
 
       var genericMethod = WellKnownMembers.Queryable.ExtensionLeftJoinEx.MakeGenericMethod(new[] { typeof(TOuter), typeof(TInner), typeof(TKey), typeof(TResult) });

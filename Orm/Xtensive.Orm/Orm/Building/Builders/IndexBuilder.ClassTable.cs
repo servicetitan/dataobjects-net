@@ -102,7 +102,7 @@ namespace Xtensive.Orm.Building.Builders
       // Build virtual primary index
       if (ancestors.Count > 0) {
         var baseIndexes = new Stack<IndexInfo>();
-        foreach (var ancestor in ancestors.Where(t => t.Fields.Any(static f => !f.IsPrimaryKey && !f.IsTypeId && f.IsDeclared))) {
+        foreach (var ancestor in ancestors.Where(static t => t.Fields.Any(static f => !f.IsPrimaryKey && !f.IsTypeId && f.IsDeclared))) {
           var ancestorIndex = ancestor.Indexes.Single(static i => i.IsPrimary && !i.IsVirtual);
           if (untypedIndexes.Contains(ancestorIndex) && ancestorIndex.ReflectedType == root) {
             ancestorIndex = ancestor.Indexes.Single(i => i.DeclaringIndex == ancestorIndex.DeclaringIndex && i.IsTyped);

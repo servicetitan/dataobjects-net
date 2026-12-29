@@ -106,7 +106,7 @@ namespace Xtensive.Reflection
       if (parameterTypes.All(o => o is not null)) {
         return type.GetConstructor(bindingFlags, null, parameterTypes, null);
       }
-      else if (parameterTypes.All(o => o is Type)) {
+      else if (parameterTypes.All(static o => o is Type)) {
         return type.GetConstructor(bindingFlags, null,
           parameterTypes.ToArray(), null);
       }

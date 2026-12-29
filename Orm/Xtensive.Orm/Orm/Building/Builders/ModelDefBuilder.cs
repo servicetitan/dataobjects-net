@@ -1,4 +1,4 @@
-// Copyright (C) 2009-2022 Xtensive LLC.
+// Copyright (C) 2009-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Dmitri Maximov
@@ -46,7 +46,7 @@ namespace Xtensive.Orm.Building.Builders
         }
       }
 
-      closedGenericTypes = closedGenericTypes.Where(t => !t.FullName.IsNullOrEmpty()).ToList();
+      closedGenericTypes = closedGenericTypes.Where(static t => !t.FullName.IsNullOrEmpty()).ToList();
       closedGenericTypes = closedGenericTypes.SortTopologically(
         (first, second) => second.GetGenericArguments().Any(argument => argument.IsAssignableFrom(first)));
       if (closedGenericTypes == null) {
@@ -345,6 +345,8 @@ namespace Xtensive.Orm.Building.Builders
         index.Name = context.NameBuilder.BuildIndexName(typeDef, index);
       }
 
+      ApplyNullTreatment(index);
+
       return index;
     }
 
@@ -370,6 +372,17 @@ namespace Xtensive.Orm.Building.Builders
 
     private bool IsFieldAvailable(PropertyInfo property) =>
       context.BuilderConfiguration.ModelFilter.IsFieldAvailable(property);
+
+    private void ApplyNullTreatment(IndexDef index)
+    {
+      if (index.IsSecondary && index.IsUnique && context.SupportsNullTreatmentOption) {
+        index.AreNullsDistinct = context.Configuration.UniqueNullTreatment switch {
+          UniqueNullTreatment.Distinct => true,
+          UniqueNullTreatment.NotDistinct => false,
+          _ => null
+        };
+      }
+    }
 
     #endregion
 

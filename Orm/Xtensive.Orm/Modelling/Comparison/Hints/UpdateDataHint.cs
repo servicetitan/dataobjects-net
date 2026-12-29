@@ -43,7 +43,7 @@ namespace Xtensive.Modelling.Comparison.Hints
         string.Join(", ", UpdateParameter.Select(pair =>
           $"{pair.Item1}={pair.Item2 ?? "Default"}")
           .ToArray()),
-        string.Join(" and ", Identities.Select(pair => pair.ToString()).ToArray()));
+        string.Join(" and ", Identities.Select(static pair => pair.ToString()).ToArray()));
     }
 
 

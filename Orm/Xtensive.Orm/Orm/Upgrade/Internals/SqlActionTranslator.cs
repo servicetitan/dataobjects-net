@@ -1,4 +1,4 @@
-// Copyright (C) 2009-2024 Xtensive LLC.
+// Copyright (C) 2009-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Ivan Galkin
@@ -16,7 +16,6 @@ using Xtensive.Modelling;
 using Xtensive.Modelling.Actions;
 using Xtensive.Modelling.Comparison;
 using Xtensive.Modelling.Comparison.Hints;
-using Xtensive.Orm.Internals;
 using Xtensive.Sql;
 using Xtensive.Sql.Ddl;
 using Xtensive.Sql.Dml;
@@ -822,7 +821,7 @@ namespace Xtensive.Orm.Upgrade
       var deleteFromAncestorTableActions = new List<DataAction>();
       foreach (var deleteAction in deleteActions) {
         var hint = deleteAction.DataHint as DeleteDataHint;
-        if (hint.Identities.Any(pair => !pair.IsIdentifiedByConstant))
+        if (hint.Identities.Any(static pair => !pair.IsIdentifiedByConstant))
           deleteFromConnectorTableActions.Add(deleteAction);
         else
           deleteFromAncestorTableActions.Add(deleteAction);
@@ -1140,6 +1139,12 @@ namespace Xtensive.Orm.Upgrade
       var index = table.CreateIndex(indexInfo.Name);
       index.IsUnique = indexInfo.IsUnique;
       index.IsClustered = indexInfo.IsClustered;
+      index.NullTreatment = indexInfo.AreNullsDistinct switch {
+        null => Sql.Model.UniqueNullTreatment.Unspecified,
+        true => Sql.Model.UniqueNullTreatment.Distinct,
+        false => Sql.Model.UniqueNullTreatment.NotDistinct
+      };
+
       foreach (var keyColumn in indexInfo.KeyColumns)
         _ = index.CreateIndexColumn(
           FindColumn(table, keyColumn.Value.Name),
@@ -1272,7 +1277,7 @@ namespace Xtensive.Orm.Upgrade
     /// with specific hint parameters.</exception>
     private SqlExpression CreateConditionalExpression(DataHint hint, SqlTableRef table)
     {
-      if (hint.Identities.Any(pair => !pair.IsIdentifiedByConstant)) {
+      if (hint.Identities.Any(static pair => !pair.IsIdentifiedByConstant)) {
         var identityColumnPairs = hint.Identities
           .Where(pair => !pair.IsIdentifiedByConstant).Select(pair =>
             (sourceModel.Resolve(pair.Target, true) as StorageColumnInfo,

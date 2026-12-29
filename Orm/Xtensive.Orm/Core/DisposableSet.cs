@@ -101,7 +101,7 @@ namespace Xtensive.Core
               await aggregator.ExecuteAsync(d => d.DisposeAsync(), asyncDisposable).ConfigureAwaitFalse();
             }
             else {
-              aggregator.Execute(d => d.Dispose(), disposable);
+              aggregator.Execute(static d => d.Dispose(), disposable);
             }
           }
 

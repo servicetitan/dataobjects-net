@@ -1,4 +1,4 @@
-// Copyright (C) 2007-2021 Xtensive LLC.
+// Copyright (C) 2007-2026 Xtensive LLC.
 // This code is distributed under MIT license terms.
 // See the License.txt file in the project root for more information.
 // Created by: Dmitri Maximov
@@ -72,6 +72,10 @@ namespace Xtensive.Orm.Building
     internal ModelDefBuilder ModelDefBuilder { get; set; }
 
     internal DefaultSchemaInfo DefaultSchemaInfo { get; private set; }
+
+    internal bool SupportsNullTreatmentOption { get; private set; }
+
+    internal bool NonDefaultNullTreatmentRequested { get; private set; }
 
     // Constructors
 

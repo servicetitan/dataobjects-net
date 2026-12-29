@@ -429,7 +429,7 @@ namespace Xtensive.Orm.Building.Builders
         return (fieldName.Substring(0, fieldName.Length - 5), Direction.Negative);
       }
 
-      if (fieldName.EndsWith(":ASC", StringComparison.InvariantCultureIgnoreCase)) {
+      if (fieldName.EndsWith(":ASC", StringComparison.OrdinalIgnoreCase)) {
         fieldName = fieldName.Substring(0, fieldName.Length - 4);
       }
 

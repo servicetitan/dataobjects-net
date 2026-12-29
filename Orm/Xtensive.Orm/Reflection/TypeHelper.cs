@@ -724,7 +724,7 @@ namespace Xtensive.Reflection
               (!parameterType.IsValueType && argumentType == null) ||
               (parameterType.IsNullable() && argumentType == null)
             )
-        ).All(passed => passed)
+        ).All(static passed => passed)
         select ctor;
       var constructor = constructors.SingleOrDefault();
       return constructor;
@@ -1274,7 +1274,7 @@ namespace Xtensive.Reflection
 
       // new closure types structure with extra layer of complesity
       // where there is a field with name like 'CS$8__locals1' as actual variables storage.
-      var localsContainerFields = closureTypeFields.Where(f => f.Name.Contains("_locals", StringComparison.Ordinal) && f.FieldType.IsClosure()).ToChainedBuffer();
+      var localsContainerFields = closureTypeFields.Where(static f => f.Name.Contains("_locals", StringComparison.Ordinal) && f.FieldType.IsClosure()).ToChainedBuffer();
       if (localsContainerFields.Count == 0) {
         return null;
       }
