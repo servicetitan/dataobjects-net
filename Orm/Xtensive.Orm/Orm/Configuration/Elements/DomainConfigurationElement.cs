@@ -52,6 +52,7 @@ namespace Xtensive.Orm.Configuration.Elements
     private const string PreferTypeIdsAsQueryParametersElementName = "preferTypeIdsAsQueryParameters";
     private const string TagsLocationElementName = "tagsLocation";
     private const string TaggingBehaviorElementName = "taggingBehavior";
+    private const string UniqueNullTreatmentElementName = "uniqueNullTreatment";
     private const string MaxNumberOfConditionsElementName = "maxNumberOfConditions";
 
 
@@ -406,6 +407,16 @@ namespace Xtensive.Orm.Configuration.Elements
       set => this[TaggingBehaviorElementName] = value;
     }
 
+    /// <summary>
+    /// <see cref="DomainConfiguration.UniqueNullTreatment"/>.
+    /// </summary>
+    [ConfigurationProperty(UniqueNullTreatmentElementName, DefaultValue = "Default")]
+    public string UniqueNullTreatment
+    {
+      get => (string) this[UniqueNullTreatmentElementName];
+      set => this[UniqueNullTreatmentElementName] = value;
+    }
+
     /// <see cref="DomainConfiguration.PreferTypeIdsAsQueryParameters" copy="true"/>
     /// </summary>
     [ConfigurationProperty(PreferTypeIdsAsQueryParametersElementName, DefaultValue = true)]
@@ -460,6 +471,7 @@ namespace Xtensive.Orm.Configuration.Elements
         VersioningConvention = VersioningConvention.ToNative(),
         TagsLocation = (TagsLocation) Enum.Parse(typeof(TagsLocation), TagsLocation, true),
         TaggingBehavior = (TaggingBehavior) Enum.Parse(typeof(TaggingBehavior), TaggingBehavior, true),
+        UniqueNullTreatment = ParseEnum<UniqueNullTreatment>(UniqueNullTreatment),
         MaxNumberOfConditions = MaxNumberOfConditions,
       };
 
